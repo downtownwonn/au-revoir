@@ -1,0 +1,290 @@
+{
+ "version": 1,
+ "generated": "2026-11-27T21:47:39.093Z",
+ "source": {
+  "glb": "C:\\Users\\신혜원\\Desktop\\au revoir\\dog-pipeline\\work\\pom\\model.glb",
+  "rig": "C:\\Users\\신혜원\\Desktop\\au revoir\\dog-pipeline\\work\\pom\\rig.json"
+ },
+ "body": {
+  "bodyLength": {
+   "value": 0.865,
+   "source": "auto",
+   "note": "chest - hips joints (spine length)"
+  },
+  "totalLength": {
+   "value": 1.904,
+   "source": "auto",
+   "note": "bounding box incl. head / tail"
+  },
+  "height": {
+   "value": 1.651,
+   "source": "auto",
+   "note": "bounding box"
+  },
+  "foreLegLength": {
+   "value": 0.619,
+   "source": "auto",
+   "note": "upper + lower + paw to toe"
+  },
+  "hindLegLength": {
+   "value": 0.698,
+   "source": "auto"
+  },
+  "shoulder": {
+   "value": [
+    0.137,
+    -0.27,
+    0.233
+   ],
+   "source": "auto"
+  },
+  "pelvis": {
+   "value": [
+    -0.002,
+    -0.028,
+    -0.596
+   ],
+   "source": "auto"
+  },
+  "neckLength": {
+   "value": 0.271,
+   "source": "auto",
+   "note": "chest joint - atlas"
+  },
+  "headSize": {
+   "value": {
+    "height": 0.481,
+    "length": 0.788
+   },
+   "source": "auto"
+  },
+  "muzzleLength": {
+   "value": 0.693,
+   "source": "auto",
+   "note": "atlas - nose tip (z)"
+  },
+  "pawSize": {
+   "value": 0.082,
+   "source": "auto",
+   "note": "shin radius (pad size is measured at run time by details.js)"
+  },
+  "tail": {
+   "value": {
+    "length": 0.738,
+    "curl": 0.279,
+    "separated": false,
+    "root": [
+     -0.002,
+     -0.038,
+     -0.655
+    ]
+   },
+   "source": "auto",
+   "note": "curl 0 straight .. 1 closed ring"
+  },
+  "ears": {
+   "value": "drop",
+   "source": "auto",
+   "note": "UNVERIFIED heuristic (only drop ears tested); the rig binds ears to the head either way"
+  }
+ },
+ "appearance": {
+  "fur": {
+   "value": {
+    "color": "#f8c997",
+    "luminance": 0.821,
+    "saturation": 0.392,
+    "tone": "light",
+    "darkFraction": 0.003
+   },
+   "source": "auto",
+   "note": "median of the mid-luminance body texels"
+  },
+  "furLength": {
+   "value": "unknown",
+   "source": "default",
+   "note": "not measurable reliably from a Meshy surface: set short | medium | long | curly"
+  },
+  "eyes": {
+   "value": {
+    "approx": [
+     0.003,
+     0.533,
+     0.638
+    ]
+   },
+   "source": "derived",
+   "note": "rough; the exact eye centres are found at run time by eyes-v2.js (texture), UNVERIFIED on dark fur"
+  },
+  "eyeColor": {
+   "value": "#1a1210",
+   "source": "default"
+  },
+  "nose": {
+   "value": {
+    "position": [
+     0.003,
+     0.32,
+     0.907
+    ],
+    "color": "#1c1414"
+   },
+   "source": "auto"
+  },
+  "bellySkin": {
+   "value": "#f1c4bd",
+   "source": "default",
+   "note": "needs a photo of the belly or a person to choose"
+  },
+  "padColor": {
+   "value": "#4b3129",
+   "source": "default"
+  },
+  "sex": {
+   "value": "unknown",
+   "source": "default",
+   "note": "from the owner"
+  },
+  "eyesVerified": {
+   "value": [
+    {
+     "side": -1,
+     "centre": [
+      -0.127,
+      0.404,
+      0.767
+     ],
+     "r": 0.033
+    },
+    {
+     "side": 1,
+     "centre": [
+      0.113,
+      0.413,
+      0.778
+     ],
+     "r": 0.033
+    }
+   ],
+   "source": "verified",
+   "note": "face-view finder (2026-11-28): the two dark round blobs above the nose on the front render, raycast onto the mesh; texture detection failed (fluffy face). Radius = mean of both sides."
+  },
+  "soleFur": {
+   "value": true,
+   "source": "override",
+   "note": "repaint dark soles in the coat colour, pads on top"
+  },
+  "bodyPreset": {
+   "value": "auto",
+   "source": "default",
+   "note": "auto = chosen from body proportions (runtime/body-presets.js)"
+  }
+ },
+ "processing": {
+  "feltWhitening": {
+   "value": {
+    "felt": "#f8c997",
+    "amount": 0.35
+   },
+   "source": "derived",
+   "note": "white fur keeps the v1.0 cream felt; coloured fur is tinted toward ITS OWN colour (light) or left untouched"
+  },
+  "featureByLuminance": {
+   "value": true,
+   "source": "derived",
+   "note": "v1.0 treats dark texels as eyes / nose (no fibres, gloss): off for dark coats"
+  },
+  "smoothing": {
+   "value": {
+    "strength": 0.3,
+    "cell": 0.022
+   },
+   "source": "derived",
+   "note": "null = skip; curly / white: v1.0 level; others weaker"
+  },
+  "gardenTone": {
+   "value": 1,
+   "source": "derived",
+   "note": "v1.0 dimmed the white felt to 0.9 to sit in the paper garden"
+  }
+ },
+ "animation": {
+  "scale": {
+   "value": 1.007,
+   "source": "derived",
+   "note": "absolute distances in the animator (reaches, lifts) scale with this"
+  },
+  "strideScale": {
+   "value": 0.718,
+   "source": "derived",
+   "note": "stride follows leg length"
+  },
+  "frequencyScale": {
+   "value": 1.18,
+   "source": "derived",
+   "note": "pendulum rule: shorter legs step faster"
+  },
+  "walkSpeed": {
+   "value": 0.604,
+   "source": "derived",
+   "note": "model units / s"
+  },
+  "runSpeed": {
+   "value": 3.068,
+   "source": "derived"
+  },
+  "sitHeight": {
+   "value": "solved at run time",
+   "source": "auto",
+   "note": "animator: rump contact from the mesh"
+  },
+  "lieHeight": {
+   "value": "solved at run time",
+   "source": "auto",
+   "note": "animator: torso contact from the mesh"
+  },
+  "replantFore": {
+   "value": true,
+   "source": "override",
+   "note": "still poses: an unreachable fore paw steps toward the shoulder"
+  },
+  "jointRange": {
+   "value": {
+    "spineFlex": 1,
+    "legSwing": 1
+   },
+   "source": "default"
+  },
+  "tailWag": {
+   "value": {
+    "amplitude": 1.133,
+    "enabled": true
+   },
+   "source": "derived",
+   "note": "straighter tails swing wider; no tail -> off"
+  },
+  "headRange": {
+   "value": {
+    "tilt": 0.19,
+    "yaw": 0.25
+   },
+   "source": "default"
+  },
+  "bodyProportion": {
+   "value": {
+    "legToBody": 0.761,
+    "reference": 0.953,
+    "bodyRatio": 0.899
+   },
+   "source": "auto",
+   "note": "long-backed dogs (dachshund) have a small legToBody"
+  }
+ },
+ "world": {
+  "heightMeters": {
+   "value": 0.28,
+   "source": "override",
+   "note": "standing height (floor to head top) of the real dog in metres: the garden scales by it (v1.0 forced every dog to 3.6 units)"
+  }
+ }
+}

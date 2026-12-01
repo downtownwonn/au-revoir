@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Au revoir - 공식 물 모듈 확인</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dde8c8; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #wt { position: fixed; left: 8px; bottom: 8px; z-index: 5; font: 11px system-ui, sans-serif; color: #5f5560; }
+  #wt button { font: inherit; border: 0; border-radius: 9px; background: #fffaf4e6; color: inherit; padding: 4px 7px; margin: 1px; }
+  #wt button.on { background: #c8b8e8; color: #fff; }
+  #wt .p { background: #fffaf4cc; border-radius: 10px; padding: 4px; max-width: 214px; }
+  #wt .r { white-space: nowrap; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "../../world/base/papercraft/", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="wt"></div>
+<script type="module" src="./check.js"></script>
+</body>
+</html>

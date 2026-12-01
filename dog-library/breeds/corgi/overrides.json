@@ -1,0 +1,42 @@
+{
+ "_comment": "ASSUMED (not confirmed): standing height to the head top",
+ "heightMeters": 0.4,
+ "replantFore": true,
+ "mouth": [
+  "--hinge",
+  "0.245,0.66",
+  "--lip-y",
+  "0.235",
+  "--lip-slope",
+  "-0.3",
+  "--x-max",
+  "0.15",
+  "--z-min",
+  "0.63",
+  "--tongue-pivot",
+  "0.22,0.74",
+  "--tongue-y-max",
+  "0.25",
+  "--close-angle",
+  "0.45",
+  "--tongue-scale",
+  "0.2",
+  "--tongue-strict",
+  "--jaw-y-min",
+  "0.03",
+  "--cavity",
+  "0,0.17,0.79,0.13"
+ ],
+ "_mouthNote": "add-mouth.mjs (copied from dog-breed-experiment, jindo/border-collie tongue rig) - run.mjs step 6d; checked closed side/front 2026-11-28",
+ "mouthPaint": {
+  "grid": 28,
+  "xMax": 0.15,
+  "zMin": 0.66,
+  "yMax": 0.27,
+  "yMin": 0.03,
+  "lipY": 0.235,
+  "lipSlope": -0.3,
+  "hingeZ": 0.66
+ },
+ "_mouthPaintNote": "mouth_paint.py (run.mjs 6e): inside of the mouth painted dark (hidden in either pose, tongue-edge triangles, mostly-dark lining triangles); extraTris checked by eye"
+}

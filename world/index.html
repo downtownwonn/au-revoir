@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Au revoir - 공식 통합 월드</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dde8c8; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 5; white-space: nowrap; font: 12px system-ui, sans-serif; color: #5f5560; background: #fffaf4cc; padding: 6px 12px; border-radius: 10px; pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./base/papercraft/", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="hud">땅을 누르면 이동 · 🐾 동작 · ⚙ 설정</div>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

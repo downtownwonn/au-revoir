@@ -1,0 +1,25 @@
+{
+ "eyesVerified": {
+  "eyes": [
+   {
+    "side": -1,
+    "centre": [
+     -0.127,
+     0.536,
+     0.626
+    ],
+    "r": 0.039
+   },
+   {
+    "side": 1,
+    "centre": [
+     0.125,
+     0.542,
+     0.632
+    ],
+    "r": 0.045
+   }
+  ],
+  "note": "Animation v1.0 eyes (eyes-v2 on Milk, approved in v1.0); the v4 detector finds only the right eye on this pale face"
+ }
+}

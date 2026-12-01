@@ -1,0 +1,97 @@
+{
+ "_comment": "ASSUMED (not confirmed): standing height to the head top",
+ "heightMeters": 0.28,
+ "eyesVerified": {
+  "eyes": [
+   {
+    "side": -1,
+    "centre": [
+     -0.127,
+     0.404,
+     0.767
+    ],
+    "r": 0.033
+   },
+   {
+    "side": 1,
+    "centre": [
+     0.113,
+     0.413,
+     0.778
+    ],
+    "r": 0.033
+   }
+  ],
+  "note": "face-view finder (2026-11-28): the two dark round blobs above the nose on the front render, raycast onto the mesh; texture detection failed (fluffy face). Radius = mean of both sides."
+ },
+ "soleFur": true,
+ "replantFore": true,
+ "eyeFill": [
+  {
+   "centre": [
+    0.12,
+    0.408,
+    0.772
+   ],
+   "r": 0.046,
+   "note": "dog's left eye: fur triangles of another uv island inside the eye opening (checked by eye)"
+  },
+  {
+   "centre": [
+    -0.1156,
+    0.4118,
+    0.7741
+   ],
+   "mirrorFrom": [
+    0.1154,
+    0.413,
+    0.7744
+   ],
+   "r": 0.055,
+   "note": "dog's right eye (screen left in the front view): fur line across the eye, no catch-light -> painted as the mirror image of the other eye (round 4). Centres = dark-texel centroids in the model's own frame (eye_fill centroid check)"
+  }
+ ],
+ "mouth": [
+  "--hinge",
+  "0.29,0.67",
+  "--lip-y",
+  "0.28",
+  "--lip-slope",
+  "-0.22",
+  "--x-max",
+  "0.16",
+  "--z-min",
+  "0.64",
+  "--tongue-pivot",
+  "0.27,0.75",
+  "--tongue-y-max",
+  "0.29",
+  "--close-angle",
+  "0.45",
+  "--tongue-scale",
+  "0.2",
+  "--tongue-strict",
+  "--jaw-y-min",
+  "0.04",
+  "--tongue-z-out",
+  "0.90",
+  "--cavity",
+  "0,0.235,0.8,0.13"
+ ],
+ "_mouthNote": "add-mouth.mjs (copied from dog-breed-experiment, jindo/border-collie tongue rig) - run.mjs step 6d; checked closed side/front 2026-11-28",
+ "mouthPaint": {
+  "grid": 28,
+  "xMax": 0.16,
+  "zMin": 0.67,
+  "yMax": 0.31,
+  "yMin": 0.04,
+  "lipY": 0.28,
+  "lipSlope": -0.22,
+  "hingeZ": 0.67,
+  "extraTris": [
+   33154,
+   34222
+  ]
+ },
+ "_mouthPaintNote": "mouth_paint.py (run.mjs 6e): inside of the mouth painted dark (hidden in either pose, tongue-edge triangles, mostly-dark lining triangles); extraTris checked by eye"
+}
