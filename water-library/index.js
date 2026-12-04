@@ -27,15 +27,38 @@ export const WATER_STYLES = {
 WATER_STYLES.B = WATER_STYLES.shallow; WATER_STYLES.D = WATER_STYLES.surface; WATER_STYLES.E = WATER_STYLES.carved;
 
 // ---- bodies: one distance function w(x, z) (> 0 in the water, = distance from the shore) ---------------------------
-const near = (pts, x, z) => {
-  let b = { d: 1e9, t: 0, s: 1, i: 0 };
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [ax, az] = pts[i], [bx, bz] = pts[i + 1], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1;
-    const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2)), d = Math.hypot(x - ax - dx * u, z - az - dz * u);
-    if (d < b.d) b = { d, t: (i + u) / (pts.length - 1), s: dx * (z - az) - dz * (x - ax), i };
+// Bound short runs of consecutive segments once. Most runs cannot contain the nearest shore point.
+function nearestOnPath(pts) {
+  const runs = [];
+  for (let start = 0; start < pts.length - 1; start += 16) {
+    const end = Math.min(start + 16, pts.length - 1);
+    const points = pts.slice(start, end + 1);
+    const xs = points.map(p => p[0]), zs = points.map(p => p[1]);
+    runs.push({ start, end, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) });
   }
-  return b;
-};
+  return (x, z) => {
+    let best = { d: 1e9, t: 0, s: 1, i: 0 };
+    // Distance to any vertex bounds the search, including for queries far offshore.
+    let limit = best.d;
+    for (const run of runs) {
+      const [px, pz] = pts[run.start];
+      limit = Math.min(limit, Math.abs(x - px) + Math.abs(z - pz));
+    }
+    for (const run of runs) {
+      if (x < run.x0 - limit || x > run.x1 + limit || z < run.z0 - limit || z > run.z1 + limit) continue;
+      for (let i = run.start; i < run.end; i++) {
+        const [ax, az] = pts[i], [bx, bz] = pts[i + 1], dx = bx - ax, dz = bz - az;
+        const u = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)));
+        const d = Math.hypot(x - ax - dx * u, z - az - dz * u);
+        if (d < best.d) {
+          best = { d, t: (i + u) / (pts.length - 1), s: dx * (z - az) - dz * (x - ax), i };
+          limit = Math.min(limit, d);
+        }
+      }
+    }
+    return best;
+  };
+}
 const clean = (pts) => { const o = []; for (const p of pts) { const q = o[o.length - 1]; if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3) o.push(p); }
   while (o.length > 2 && Math.hypot(o[0][0] - o[o.length - 1][0], o[0][1] - o[o.length - 1][1]) < 1e-3) o.pop(); return o; };
 const normalAt = (pts, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], tx = b[0] - a[0], tz = b[1] - a[1], n = Math.hypot(tx, tz) || 1; return [tz / n, -tx / n, tx / n, tz / n]; };
@@ -68,30 +91,31 @@ export function waterBody(S) {
   if (S.kind === 'pond') {
     const ring = S.outline, pts = P2.pathLine([...ring, ring[0], ring[1]]).pts;
     let area = 0; for (let i = 0; i < ring.length; i++) { const [x0, z0] = ring[i], [x1, z1] = ring[(i + 1) % ring.length]; area += x0 * z1 - x1 * z0; }
-    const sgn = area > 0 ? -1 : 1, poly = clean(pts);
-    const w = (x, z) => { const d = near(pts, x, z).d; return inPoly(poly, x, z) ? d : -d; };
+    const sgn = area > 0 ? -1 : 1, poly = clean(pts), near = nearestOnPath(pts);
+    const w = (x, z) => { const d = near(x, z).d; return inPoly(poly, x, z) ? d : -d; };
     const contour = (off) => clean(pts.map(([x, z], i) => { const [nx, nz] = normalAt(pts, i); return [x + sgn * nx * off, z + sgn * nz * off]; }));
     const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
-    return { ...S, pts, w, contour, near: (x, z) => near(pts, x, z), normalAt: (i) => normalAt(pts, i), box: { x0: Math.min(...xs) - 1, x1: Math.max(...xs) + 1, z0: Math.min(...zs) - 1, z1: Math.max(...zs) + 1 } };
+    return { ...S, pts, w, contour, near, normalAt: (i) => normalAt(pts, i), box: { x0: Math.min(...xs) - 1, x1: Math.max(...xs) + 1, z0: Math.min(...zs) - 1, z1: Math.max(...zs) + 1 } };
   }
   const pts = P2.pathLine(S.line).pts, half = typeof S.half === 'function' ? S.half : () => S.half;
+  const near = nearestOnPath(pts);
   if (S.kind === 'stream') {
-    const w = (x, z) => { const n = near(pts, x, z); return half(n.t) - n.d; };
+    const w = (x, z) => { const n = near(x, z); return half(n.t) - n.d; };
     const contour = (off) => { const Lf = [], Rt = [];
       pts.forEach(([x, z], i) => { const t = i / (pts.length - 1), h = half(t), o = typeof off === 'function' ? off(t, h) : off, hw = Math.max(0.04, h - o), [nx, nz] = normalAt(pts, i);
         Lf.push([x + nx * hw, z + nz * hw]); Rt.push([x - nx * hw, z - nz * hw]); });
       return clean([...Lf, ...Rt.reverse()]); };
     let hm = 0; for (let k = 0; k <= 100; k++) hm = Math.max(hm, half(k / 100));
     const xs = pts.map((p) => p[0]), zs = pts.map((p) => p[1]);
-    return { ...S, pts, w, contour, near: (x, z) => near(pts, x, z), normalAt: (i) => normalAt(pts, i), box: { x0: Math.min(...xs) - hm - 1, x1: Math.max(...xs) + hm + 1, z0: Math.min(...zs) - hm - 1, z1: Math.max(...zs) + hm + 1 } };
+    return { ...S, pts, w, contour, near, normalAt: (i) => normalAt(pts, i), box: { x0: Math.min(...xs) - hm - 1, x1: Math.max(...xs) + hm + 1, z0: Math.min(...zs) - hm - 1, z1: Math.max(...zs) + hm + 1 } };
   }
   const lim0 = S.xLimit ?? 49;
-  const w = (x, z) => { const n = near(pts, x, z); return n.s < 0 ? n.d : -n.d; };
+  const w = (x, z) => { const n = near(x, z); return n.s < 0 ? n.d : -n.d; };
   const contour = (off, inset = 0) => { const lim = lim0 - inset, line = pts.map(([x, z], i) => { const [nx, nz] = normalAt(pts, i); return [Math.max(-lim, Math.min(lim, x + nx * off)), z + nz * off]; });
     const fz = S.far + Math.sign(S.far - line[0][1]) * (1 + inset);   // closes on the far side, whichever way the line runs
     return clean([...line, [line[line.length - 1][0], fz], [line[0][0], fz]]); };
   const zs = pts.map((p) => p[1]);
-  return { ...S, pts, w, contour, near: (x, z) => near(pts, x, z), normalAt: (i) => normalAt(pts, i), box: { x0: -lim0 - 1, x1: lim0 + 1, z0: Math.min(S.far, Math.min(...zs) - 3), z1: Math.max(S.far, Math.max(...zs) + 3) } };
+  return { ...S, pts, w, contour, near, normalAt: (i) => normalAt(pts, i), box: { x0: -lim0 - 1, x1: lim0 + 1, z0: Math.min(S.far, Math.min(...zs) - 3), z1: Math.max(S.far, Math.max(...zs) + 3) } };
 }
 
 // cut the water (and its bank) out of a printed ground sheet: the water sits below the page. Call again after a reprint.

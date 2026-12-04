@@ -156,9 +156,35 @@ const inPoly = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length 
 
 // ---- the world round it -------------------------------------------------------------------------------------------------
 for (const [x, z, id, span] of T.BRIDGES) { const n = BODIES[id].near(x, z), [nx, nz] = BODIES[id].normalAt(n.i); K.stoneBridge(x, z, Math.atan2(nx, nz), span); DECKS.push([x, z, Math.atan2(nx, nz), span]); }
-const WALK_SEGS = T.WALKS.flatMap((pts) => pts.slice(1).map((b, i) => [pts[i], b]));
+// Only check paths and occupied spots in cells that overlap a placement query.
+function placementIndex() {
+  const cells = new Map();
+  const cell = value => Math.floor(value / 8);
+  return {
+    add(item, x0, z0, x1, z1) {
+      for (let i = cell(x0); i <= cell(x1); i++) for (let j = cell(z0); j <= cell(z1); j++) {
+        const key = i + ',' + j;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(item);
+      }
+    },
+    some(x, z, radius, matches) {
+      for (let i = cell(x - radius); i <= cell(x + radius); i++) {
+        for (let j = cell(z - radius); j <= cell(z + radius); j++) {
+          if (cells.get(i + ',' + j)?.some(matches)) return true;
+        }
+      }
+      return false;
+    },
+  };
+}
+const paths = placementIndex();
+for (const points of T.WALKS) for (let i = 1; i < points.length; i++) {
+  const a = points[i - 1], b = points[i];
+  paths.add([a, b], Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1]));
+}
 const segD = (x, z, [[ax, az], [bx, bz]]) => { const dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2)); return Math.hypot(ax + dx * t - x, az + dz * t - z); };
-const wr = P2.rng(5), onWalk = (x, z, m) => WALK_SEGS.some((sg) => segD(x, z, sg) < m + 1.4);
+const wr = P2.rng(5), onWalk = (x, z, m) => paths.some(x, z, m + 1.4, (sg) => segD(x, z, sg) < m + 1.4);
 const clearOf = (x, z, m) => wetAt(x, z) < -m && !onWalk(x, z, m);
 const hy = (x, z) => T.heightAt(x, z);
 const scatter = (n, inside, m, fn, tries = n * 60) => { for (let k = 0, c = 0; k < tries && c < n; k++) { const p = inside(), r = Math.max(0.4, m * 0.7); if (!p || !clearOf(p[0], p[1], m) || !free(p[0], p[1], r)) continue; c++; fn(p[0], p[1]); take(p[0], p[1], r); } };
@@ -172,7 +198,9 @@ const LAMPS = [...GL.GARDEN.lanterns, [GL.BENCH.x + 2.1, GL.BENCH.z + 0.2]];
 { const kl = K.lantern; K.lantern = (x, z, ...a) => (nearBoardEnds(x, z) || LAMPS.some(([lx, lz]) => Math.hypot(lx - x, lz - z) < 16) ? null : (LAMPS.push([x, z]), kl(x, z, ...a))); }   // one lamp lights its spot: none closer than 16
 // nothing on top of anything (2026-11-29): every piece keeps a round spot; a piece that would overlap one is left out
 // (the important ones are placed first); a bench never stands on a path (it is moved beside it)
-const SPOTS = [], free = (x, z, r) => SPOTS.every(([sx, sz, sr]) => Math.hypot(sx - x, sz - z) >= sr + r), take = (x, z, r) => { SPOTS.push([x, z, r]); };
+const spots = placementIndex();
+const free = (x, z, r) => !spots.some(x, z, r, ([sx, sz, sr]) => Math.hypot(sx - x, sz - z) < sr + r);
+const take = (x, z, r) => spots.add([x, z, r], x - r, z - r, x + r, z + r);
 { let cz = 30; while (BODIES.sea.w(36, cz) < -6.5 && cz < 50) cz += 0.5; take(36, cz - 3.5, 9.5); }   // the campsite (built later)
 for (const o of H.scene.children) if (!BUILT0.has(o) && o.userData.kind && o.userData.kind !== 'terrain') take(o.position.x, o.position.z, { tree: 1.6, house: 5, bridge: 4 }[o.userData.kind] ?? 0.9);   // the garden
 { const FOOT = { flowers: (o) => 0.8 * (o?.scale ?? 1), bush: (o) => 1.4 * (o?.scale ?? 1), bench: () => 1.4, lantern: () => 0.55, stone: (o) => 0.8 * (o?.scale ?? 1), reeds: () => 0.45, tree: (o) => 1.5 * (o?.scale ?? 1) };
