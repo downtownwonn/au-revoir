@@ -29,6 +29,7 @@ import { mountThemeUI } from '../world/settings-ui.js';
 import { mountDevUI } from '../world/dev-ui.js';
 import { createInteraction } from '../interaction/index.js';
 import { mountInteractionUI } from './ia-ui.js';
+import { mountHouseDoor } from './house-door.js';
 import { loadLook, applyCustomLook } from './custom-look.js';
 import { waterBody, createWater, createWaterSystem } from '../water-library/index.js';
 import * as T from './terrain.js';
@@ -748,7 +749,7 @@ H.onStep((t, dt) => {
 });
 pc.resume();
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fffaf0', transparent: true, opacity: 0, depthWrite: false })); H.scene.add(marker);
-mountDogUI({ canvas: H.renderer.domElement, act, goTo: (x, z) => leadTo(x, z), getWalk: () => walk, groundAt: (a, b) => H.groundAt(a, b), onTarget: (x, z) => { marker.position.set(x, RULES.groundY(x, z) + 0.06, z); marker.material.opacity = 0.8; setTimeout(() => { marker.material.opacity = 0; }, 900); } });
+mountDogUI({ canvas: H.renderer.domElement, act, goTo: (x, z) => (DOOR.claimed() ? false : leadTo(x, z)), getWalk: () => walk, groundAt: (a, b) => H.groundAt(a, b), onTarget: (x, z) => { marker.position.set(x, RULES.groundY(x, z) + 0.06, z); marker.material.opacity = 0.8; setTimeout(() => { marker.material.opacity = 0; }, 900); } });
 
 // ---- test panel (folded; opened 156 x ~175 px): minimap (tap = jump), next unlock, start over -----------------------------------
 const SM = 156 / 260, toMap = (x, z) => [(x / T.WORLD_SCALE + 130) * SM, (z / T.WORLD_SCALE + 140) * SM];
@@ -795,6 +796,8 @@ H.onStep((t, dt) => {
   if (PLAY.phase) { LEAD.on = true; LEAD.t = 0; }
   if (LEAD.on) { ia.turn.update(dt); ia.look.update(dt); } else ia.update(dt); });
 const leadTo = (x, z) => { const ok = goTo(x, z); if (ok) { LEAD.on = true; LEAD.t = 0; } return ok; };
+// the cottage door (house-door.js): tap the cottage and the dog walks to the door, then the house opens (house/); the world's loop waits meanwhile
+const DOOR = mountHouseDoor({ H, house: GL.HOUSE, dog, leadTo, breedId: DOG_ID, palette: () => STORE.effective(), pause: () => pc.step(0), resume: () => pc.resume() });
 // settings (⚙): season, time, wind, weather, theme; breed and quality (top left pill)
 const SETTINGS = mountThemeUI({ store: STORE, themes: THEMES, thumb: (t) => `../world/thumbs/${t.id}.jpg`, times: TIMES, getTime: () => lighting.state.time, setTime: (id) => lighting.set(id),
   getWind: () => wind.enabled, setWind: (on) => { wind.enabled = on; }, seasons: SEASONS, getSeason: () => WORLD.season, setSeason,
@@ -803,7 +806,7 @@ window.__garden = { season: { get id() { return WORLD.season; } }, lighting, wea
 mountDevUI({ breeds: BREEDS, dog: DOG_ID, quality: QUAL });
 { const k = Q.get('weather'), lv = Number(Q.get('level')) || 2; if (k === 'rain' || k === 'snow') weather.set(k, Math.min(3, Math.max(1, lv))); }
 PAINT.ready = true;
-window.__app = { ia, weather, life, LEAD, DOG_ID, setSeason, repaint, leadTo };
+window.__app = { ia, weather, life, LEAD, DOG_ID, setSeason, repaint, leadTo, DOOR };
 window.__dogReady = true;
 window.__ready = true;
 

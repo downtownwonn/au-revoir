@@ -23,6 +23,14 @@ python -m http.server 8000
 
 브라우저에서 [http://localhost:8000/app/](http://localhost:8000/app/)을 엽니다. Three.js를 CDN에서 불러오므로 인터넷 연결이 필요합니다.
 
+집 내부의 AI 앨범 구성까지 쓰려면 Node.js 서버로 실행합니다. 정원에서 집을 누르면 들어갑니다. 자세한 내용은 [house/README.md](house/README.md)에 있습니다.
+
+```sh
+node house/server/server.mjs
+```
+
+브라우저에서 [http://127.0.0.1:8300/app/](http://127.0.0.1:8300/app/)을 엽니다.
+
 ## Development Challenges
 
 ### 01. 맞춤형 반려견 캐릭터 생성 및 리깅
