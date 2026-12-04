@@ -51,6 +51,14 @@
       "knownIssues": ["very close side view with the mouth open: a little salmon palate colour (modelled colour, kept)", "a tiny bright spot on the upper gum seen from the side"]
     },
     {
+      "id": "corgi-photo", "name": "사진 속 웰시코기", "breed": "Welsh corgi", "folder": "corgi-photo",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "corgi-photo.character.json" },
+      "status": "custom",
+      "source": "Supplied corgi photograph, modelled on the library corgi skeleton",
+      "heightMeters": 0.40, "heightNote": "Inherited garden scale. Actual height is unknown.",
+      "knownIssues": ["사진에 가려진 반대편 무늬와 꼬리 길이는 추정한 모습입니다."]
+    },
+    {
       "id": "pom", "name": "포메라니안", "breed": "Pomeranian", "folder": "pom",
       "files": { "model": "model.glb", "rig": "rig.json", "character": "pom.character.json" },
       "status": "confirmed",

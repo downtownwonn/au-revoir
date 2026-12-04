@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "source": {
+    "glb": "model.glb",
+    "rig": "rig.json",
+    "base": "corgi",
+    "reference": "Single supplied photograph"
+  },
+  "body": {
+    "bodyLength": {
+      "value": 1.0483,
+      "source": "auto",
+      "note": "chest - hips joints (spine length)"
+    },
+    "totalLength": {
+      "value": 2.0149,
+      "source": "auto",
+      "note": "bounding box incl. head / tail"
+    },
+    "height": {
+      "value": 1.44546,
+      "source": "auto",
+      "note": "bounding box"
+    },
+    "foreLegLength": {
+      "value": 0.538,
+      "source": "auto",
+      "note": "upper + lower + paw to toe"
+    },
+    "hindLegLength": {
+      "value": 0.611,
+      "source": "auto"
+    },
+    "shoulder": {
+      "value": [
+        0.0878,
+        -0.25587,
+        0.20897
+      ],
+      "source": "auto"
+    },
+    "pelvis": {
+      "value": [
+        -0.00052,
+        0.10012,
+        -0.73877
+      ],
+      "source": "auto"
+    },
+    "neckLength": {
+      "value": 0.161,
+      "source": "auto",
+      "note": "chest joint - atlas"
+    },
+    "headSize": {
+      "value": {
+        "height": 0.6668,
+        "length": 0.588
+      },
+      "source": "auto"
+    },
+    "muzzleLength": {
+      "value": 0.517,
+      "source": "auto",
+      "note": "atlas - nose tip (z)"
+    },
+    "pawSize": {
+      "value": 0.108,
+      "source": "auto",
+      "note": "shin radius (pad size is measured at run time by details.js)"
+    },
+    "tail": {
+      "value": {
+        "length": 0.0505,
+        "root": [
+          -0.00035,
+          -0.0089,
+          -1.01684
+        ],
+        "separated": true
+      },
+      "source": "artist",
+      "note": "Short tail inferred from the rear silhouette."
+    },
+    "ears": {
+      "value": "erect",
+      "source": "photo"
+    }
+  },
+  "appearance": {
+    "fur": {
+      "value": {
+        "color": "#c89660",
+        "tone": "light"
+      },
+      "source": "photo",
+      "note": "Median reference flank colour."
+    },
+    "furLength": {
+      "value": "short",
+      "source": "photo"
+    },
+    "eyes": {
+      "value": {
+        "approx": [
+          -0.001,
+          0.421,
+          0.72
+        ]
+      },
+      "source": "derived",
+      "note": "rough; the exact eye centres are found at run time by eyes-v2.js (texture), UNVERIFIED on dark fur"
+    },
+    "eyeColor": {
+      "value": "#483124",
+      "source": "photo"
+    },
+    "nose": {
+      "value": {
+        "position": [
+          -0.001,
+          0.192,
+          0.889
+        ],
+        "color": "#1c1414"
+      },
+      "source": "auto"
+    },
+    "bellySkin": {
+      "value": "#f1c4bd",
+      "source": "default",
+      "note": "needs a photo of the belly or a person to choose"
+    },
+    "padColor": {
+      "value": "#4b3129",
+      "source": "default"
+    },
+    "sex": {
+      "value": "unknown",
+      "source": "default",
+      "note": "from the owner"
+    },
+    "bodyPreset": {
+      "value": "normal",
+      "source": "artist",
+      "note": "Uses the original corgi gait and posture settings."
+    },
+    "eyesVerified": {
+      "value": [
+        {
+          "side": 1,
+          "centre": [
+            0.108,
+            0.369,
+            0.738
+          ],
+          "r": 0.037
+        },
+        {
+          "side": -1,
+          "centre": [
+            -0.118,
+            0.368,
+            0.738
+          ],
+          "r": 0.035
+        }
+      ],
+      "source": "library corgi eye landmarks; eye geometry preserved"
+    }
+  },
+  "processing": {
+    "feltWhitening": {
+      "value": {
+        "felt": "#e7dfd3",
+        "amount": 0
+      },
+      "source": "artist",
+      "note": "Photo colour baked into the UV atlas."
+    },
+    "featureByLuminance": {
+      "value": true,
+      "source": "derived",
+      "note": "v1.0 treats dark texels as eyes / nose (no fibres, gloss): off for dark coats"
+    },
+    "smoothing": {
+      "value": {
+        "strength": 0.3,
+        "cell": 0.022
+      },
+      "source": "derived",
+      "note": "null = skip; curly / white: v1.0 level; others weaker"
+    },
+    "gardenTone": {
+      "value": 1,
+      "source": "derived",
+      "note": "v1.0 dimmed the white felt to 0.9 to sit in the paper garden"
+    },
+    "fibreBump": {
+      "value": 0.15,
+      "source": "artist"
+    }
+  },
+  "animation": {
+    "scale": {
+      "value": 1.008,
+      "source": "derived",
+      "note": "absolute distances in the animator (reaches, lifts) scale with this"
+    },
+    "strideScale": {
+      "value": 0.626,
+      "source": "derived",
+      "note": "stride follows leg length"
+    },
+    "frequencyScale": {
+      "value": 1.264,
+      "source": "derived",
+      "note": "pendulum rule: shorter legs step faster"
+    },
+    "walkSpeed": {
+      "value": 0.564,
+      "source": "derived",
+      "note": "model units / s"
+    },
+    "runSpeed": {
+      "value": 2.865,
+      "source": "derived"
+    },
+    "sitHeight": {
+      "value": "solved at run time",
+      "source": "auto",
+      "note": "animator: rump contact from the mesh"
+    },
+    "lieHeight": {
+      "value": "solved at run time",
+      "source": "auto",
+      "note": "animator: torso contact from the mesh"
+    },
+    "jointRange": {
+      "value": {
+        "spineFlex": 1,
+        "legSwing": 1
+      },
+      "source": "default"
+    },
+    "tailWag": {
+      "value": {
+        "amplitude": 0.65,
+        "enabled": true
+      },
+      "source": "artist"
+    },
+    "headRange": {
+      "value": {
+        "tilt": 0.19,
+        "yaw": 0.25
+      },
+      "source": "default"
+    },
+    "bodyProportion": {
+      "value": {
+        "legToBody": 0.548,
+        "reference": 0.953,
+        "bodyRatio": 1.09
+      },
+      "source": "auto",
+      "note": "long-backed dogs (dachshund) have a small legToBody"
+    },
+    "replantFore": {
+      "value": true,
+      "source": "override",
+      "note": "still poses (stretch, ground sniff): an unreachable fore paw steps toward the shoulder instead of hanging"
+    }
+  },
+  "world": {
+    "heightMeters": {
+      "value": 0.4,
+      "source": "assumed",
+      "note": "Inherited map scale. Physical height is unknown."
+    }
+  }
+}
