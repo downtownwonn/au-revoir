@@ -1,0 +1,12 @@
+{
+  "name": "au-revoir-house-server",
+  "private": true,
+  "type": "module",
+  "description": "Static files + the album composer (Claude). Only the `api` mode needs the dependency.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Au revoir — 집</title>
+<link rel="icon" href="data:,">
+<style>html, body { margin: 0; height: 100%; background: #dde8c8; }</style>
+</head>
+<body>
+<!-- The house alone (no garden): for working on the interior. ?name=우유 sets the dog's name; ?reset=1 empties the store. -->
+<script type="module">
+import { mountHouse } from './house.js';
+import { createThemeStore } from '../world/themes.js';
+import { loadProfile } from '../interaction/profile.js';
+
+const Q = new URLSearchParams(location.search), dog = Q.get('dog') || 'milk';
+const house = await mountHouse({ palette: createThemeStore().effective(), petName: Q.get('name') || loadProfile(dog).name || '우리 강아지', onClose: () => house.open() });
+if (Q.get('reset') === '1') await house.memory.reset();
+house.open();
+window.__house = house;
+</script>
+</body>
+</html>
