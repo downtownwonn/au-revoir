@@ -30,6 +30,8 @@ import { mountDevUI } from '../world/dev-ui.js';
 import { createInteraction } from '../interaction/index.js';
 import { mountInteractionUI } from './ia-ui.js';
 import { loadLook, applyCustomLook } from './custom-look.js';
+import { readSetup, phaseAt, waitForSetup } from './setup.js';
+import { mountHouse } from './house/index.js';
 import { waterBody, createWater, createWaterSystem } from '../water-library/index.js';
 import * as T from './terrain.js';
 import * as U from './unfold.js';
@@ -51,7 +53,9 @@ import { gull, dragonfly } from './flyers.js';
 import { duck, duckling, rabbit, crab, frog, turtle } from './critters.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+await waitForSetup();
 const Q = new URLSearchParams(location.search);
+const setup = readSetup();
 const STORE = createThemeStore({ key: 'aurevoir.gardenTheme.v1', apply: () => { if (typeof repaint === 'function' && PAINT.ready) repaint(); } }), PAINT = { ready: false };
 const SEASON0 = ['spring', 'summer', 'autumn', 'winter'].includes(new URLSearchParams(location.search).get('season')) ? new URLSearchParams(location.search).get('season') : 'spring';
 STORE.setLayer('season', SEASON_LAYER[SEASON0]);
@@ -59,7 +63,7 @@ const C = { ...STORE.effective() };   // one palette object: a season change ass
 const H = createHarness({ ground: C.ground, stock: STOCK, view: VIEW, light: LIGHT, lens: LENS, play: false, focus: FOCUS, bounds: T.BOUNDS, testView: { dist: 30, target: [0, 1.5, -2] } });
 const mix = (a, b, t) => P2.mix(a, b, t);
 const SEASON = ['spring', 'summer', 'autumn', 'winter'].includes(Q.get('season')) ? Q.get('season') : 'spring';
-const unlocked = new Set(T.UNLOCK.slice(0, Q.get('unlock') === 'all' ? T.UNLOCK.length : Math.max(1, Math.min(T.UNLOCK.length, Number(Q.get('unlock')) || 1))));
+const unlocked = new Set(T.UNLOCK.slice(0, Q.get('unlock') === 'all' ? T.UNLOCK.length : Math.max(1, Math.min(T.UNLOCK.length, Q.has('unlock') ? Number(Q.get('unlock')) || 1 : phaseAt(setup)))));
 const INTRO = Q.get('intro') !== '0' && !Q.has('x');
 const lit = new Set([...unlocked].filter((z) => !(INTRO && z === 'garden')));   // what the print shows lit (the garden opens with the intro)
 const behindGinkgo = (x, z) => { const [gx, gz] = T.PLACES.ginkgo, d = Math.hypot(x - gx, z - gz), a = Math.atan2(z - gz, x - gx) + Math.PI * 2; return d < 30 && d > 6 && a > Math.PI * 1.08 + 0.62 && a < Math.PI * 1.95 - 0.62; };   // the path behind the ginkgo is drawn but not walked (the gaps at its sides stay open)
@@ -132,7 +136,7 @@ const GARDEN_TREES = [], GARDEN_TREE_GROUPS = [];
 const gardenTree = (x, z, o) => { const g = K.tree(x, z, o); if (!g) return g; GARDEN_TREE_GROUPS.push(g); GARDEN_TREES.push(dressCherry(g, C, { season: SEASON, seed: 900 + GARDEN_TREES.length, blossom: o.variant !== 1 })); g.scale.setScalar((o.scale ?? 1) * 1.12); return g; };
 GL.TREES.forEach(([x, z, s, v], i) => gardenTree(x, z, { scale: s, variant: v, seed: i }));
 for (const [x, z, s, v] of [[-3, -24, 1.1, 0], [6, -26, 1.0, 2], [-15, -21, 1.0, 1], [16, -22, 1.1, 0], [27, -18, 1.0, 1], [-28, -16, 1.0, 2], [24, -9, 0.9, 2], [-21, -12, 0.9, 1]]) gardenTree(x, z, { scale: s, variant: v, seed: 20 + x });
-K.cottage(GL.HOUSE.x, GL.HOUSE.z, GL.HOUSE);
+const cottage = K.cottage(GL.HOUSE.x, GL.HOUSE.z, GL.HOUSE);
 for (const [x, z, s] of GL.GARDEN.bushes) K.bush(x, z, { scale: s * 1.1, yaw: rnd() * 6.28 });
 for (const [x, z, kind] of GL.GARDEN.beds) { K.flowers(kind, x, z, { yaw: rnd() * 6.28 }); K.flowers(kind === 'daisy' ? 'cosmos' : 'daisy', x + 1.4, z + 0.8, { scale: 0.85, yaw: rnd() * 6.28 }); }
 for (const [x, z, yaw] of GL.GARDEN.fence) K.fence(x, z, yaw);
@@ -590,8 +594,9 @@ if (qInit === 'auto') { let calmFor = 0; const off = H.onStep((t, dt) => { if (c
   calmFor = busy ? 0 : calmFor + dt; if (calmFor > 4) { calmFor = -1; QUAL.set('auto'); } }); }   // the box covers the ground in view at the widest zoom (measured), same softness
 
 // ---- the dog, the camera, the light -----------------------------------------------------------------------------------------
-const BREEDS = await loadBreeds(), DOG_ID = BREEDS.some((b) => b.id === Q.get('dog')) ? Q.get('dog') : 'milk';
-const pet = applyCustomLook(await loadDog(DOG_ID, { env: new THREE.PMREMGenerator(H.renderer).fromScene(new RoomEnvironment(), 0.04).texture, seed: 5 }), loadLook(DOG_ID));
+const BREEDS = await loadBreeds(), requestedDog = Q.get('dog') || setup?.breed;
+const DOG_ID = BREEDS.some((b) => b.id === requestedDog) ? requestedDog : 'milk';
+const pet = await applyCustomLook(await loadDog(DOG_ID, { env: new THREE.PMREMGenerator(H.renderer).fromScene(new RoomEnvironment(), 0.04).texture, seed: 5 }), loadLook(DOG_ID));
 const src = pet.skinned, bb = src.geometry.boundingBox, kk = pet.worldScale, BODY = dogBody((bb.max.z - bb.min.z) * kk, (bb.max.x - bb.min.x) * kk), dog = pet.root, an = pet.animator;
 const [sx, sz] = [Number(Q.get('x') ?? T.PLACES.start[0]), Number(Q.get('z') ?? T.PLACES.start[1])];
 dog.rotation.y = 0.45; dog.position.set(sx, RULES.groundY(sx, sz), sz); H.scene.add(dog);
@@ -748,7 +753,34 @@ H.onStep((t, dt) => {
 });
 pc.resume();
 const marker = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.5, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#fffaf0', transparent: true, opacity: 0, depthWrite: false })); H.scene.add(marker);
-mountDogUI({ canvas: H.renderer.domElement, act, goTo: (x, z) => leadTo(x, z), getWalk: () => walk, groundAt: (a, b) => H.groundAt(a, b), onTarget: (x, z) => { marker.position.set(x, RULES.groundY(x, z) + 0.06, z); marker.material.opacity = 0.8; setTimeout(() => { marker.material.opacity = 0; }, 900); } });
+const canvas = H.renderer.domElement;
+const house = mountHouse({
+  canvas,
+  getNight: () => lighting.state.time === 'night',
+  previewMotion: Q.get('room-motion') !== '0',   // (2026-12-10, lead) room motion on even when the OS asks for reduced motion (as the house preview); ?room-motion=0 = follow the OS
+});
+const houseRay = new THREE.Raycaster(), houseTap = new THREE.Vector2();
+let housePress = null;
+canvas.addEventListener('pointerdown', (event) => {
+  housePress = event.isPrimary && event.button === 0 ? event : null;
+});
+canvas.addEventListener('pointermove', (event) => {
+  if (housePress?.pointerId === event.pointerId && Math.hypot(event.clientX - housePress.clientX, event.clientY - housePress.clientY) > 8) housePress = null;
+});
+canvas.addEventListener('pointercancel', () => { housePress = null; });
+// Handle a cottage tap before the normal tap-to-walk handler on the canvas.
+canvas.addEventListener('pointerup', (event) => {
+  const start = housePress;
+  housePress = null;
+  if (start?.pointerId !== event.pointerId || anims.length || !lit.has('garden')) return;
+  if (Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) > 8) return;
+  const rect = canvas.getBoundingClientRect();
+  houseTap.set((event.clientX - rect.left) / rect.width * 2 - 1, 1 - (event.clientY - rect.top) / rect.height * 2);
+  H.camera.updateMatrixWorld();
+  houseRay.setFromCamera(houseTap, H.camera);
+  if (houseRay.intersectObject(cottage, true).length && !ia.hitDog(event.clientX, event.clientY)) house.open();
+}, { capture: true });
+mountDogUI({ canvas, act, goTo: (x, z) => leadTo(x, z), getWalk: () => walk, groundAt: (a, b) => house.opened ? null : H.groundAt(a, b), onTarget: (x, z) => { marker.position.set(x, RULES.groundY(x, z) + 0.06, z); marker.material.opacity = 0.8; setTimeout(() => { marker.material.opacity = 0; }, 900); } });
 
 // ---- test panel (folded; opened 156 x ~175 px): minimap (tap = jump), next unlock, start over -----------------------------------
 const SM = 156 / 260, toMap = (x, z) => [(x / T.WORLD_SCALE + 130) * SM, (z / T.WORLD_SCALE + 140) * SM];

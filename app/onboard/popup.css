@@ -1,0 +1,92 @@
+/* Au revoir onboarding, skin "popup" (?ui=popup; 2026-12-11): a pop-up book open on the garden's green. Each step is a
+   spread; its paper pieces (.pc) lie folded toward you and spring up on their bottom hinges, staggered, like the map's
+   unfold (welcome.js adds / removes .up with delays). Cut-out paper labels, the breeds as little paper dogs on stands. */
+.ob-popup { --ink: #4a4250; --card: #fffaf0; --edge: #e8dcc8; --lav: #b9a9d4; --sage: #a9c19a; --rose: #e9b7bf;
+  background: radial-gradient(ellipse at 50% 0%, #f4efe0 0%, #0000 55%), radial-gradient(ellipse at 20% 100%, #c9dcb4 0%, #0000 60%), #dfe8cf; }
+.ob-popup .ob-book { perspective: 900px; perspective-origin: 50% 20%; }
+
+/* the open book: a lavender board under a cream spread with a gutter */
+.ob-popup .ob-page { position: relative; box-sizing: border-box; min-height: min(600px, calc(100dvh - 120px)); padding: 26px 20px 24px;
+  display: flex; flex-direction: column; gap: 14px; align-items: stretch; transform-style: preserve-3d;
+  background: linear-gradient(90deg, #0000 calc(50% - 14px), #6d5a4a14 calc(50% - 2px), #6d5a4a26 50%, #6d5a4a14 calc(50% + 2px), #0000 calc(50% + 14px)), var(--card);
+  border-radius: 6px; box-shadow: 0 0 0 7px var(--lav), 0 0 0 8px #8f7fae, 0 14px 30px #4a425044; }
+.ob-popup .ob-page::before { content: ''; position: absolute; inset: 10px; border: 1.5px dashed #d9cbb5; border-radius: 4px; pointer-events: none; }
+
+/* the scenery along the bottom of each spread (welcome.js deco): hills, then trees, flowers, the cottage */
+.ob-popup .ob-page { padding-bottom: 112px; }
+.ob-popup .ob-deco { position: absolute; left: 10px; right: 10px; bottom: 10px; width: calc(100% - 20px); height: auto; pointer-events: none; overflow: visible; filter: drop-shadow(0 3px 2px #4a425022); }
+.ob-popup .ob-front { z-index: 1; }
+.ob-popup .ob-look .ob-deco { opacity: .0 !important; }
+.ob-popup [data-step="3"] { padding-bottom: 24px; }
+
+/* every piece: folded flat toward you, then up on its hinge with a little spring */
+.ob-popup .pc { transform-origin: 50% 100%; transform: rotateX(-88deg); opacity: 0;
+  transition: transform .65s cubic-bezier(.3, 1.45, .5, 1), opacity .25s ease; will-change: transform; }
+.ob-popup .pc.up { transform: rotateX(0); opacity: 1; }
+
+/* cut-out paper labels */
+.ob-popup .ob-kicker { align-self: center; font: italic 17px Georgia, serif; color: #7a6a88; }
+.ob-popup .ob-title, .ob-popup .look-title { align-self: center; text-align: center; font-size: 26px; line-height: 1.25; padding: 10px 18px 12px; color: var(--ink);
+  background: #fffdf6; box-shadow: 0 2px 0 var(--edge), 0 5px 10px #4a425022; clip-path: polygon(2% 6%, 98% 0, 100% 92%, 1% 100%); }
+.ob-popup .ob-note, .ob-popup .look-intro, .ob-popup .ob-status, .ob-popup .reference-status { font-size: 17px; line-height: 1.45; color: #6b6070; text-align: center;
+  padding: 8px 12px; background: #f6efdf; border-radius: 3px; box-shadow: 0 2px 4px #4a425018; }
+.ob-popup .ob-status:empty { display: none; }
+
+/* the name on a little standing sign */
+.ob-popup .ob-line { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 10px 8px 0; padding: 14px 16px 18px; background: #fff;
+  border-radius: 4px; box-shadow: 0 3px 0 #e2d4bf, 0 8px 14px #4a425026; position: relative; }
+.ob-popup .ob-line::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 46%; height: 14px; transform: translateX(-50%); background: #efe3cf; clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%); }
+.ob-popup .ob-label { font-size: 17px; color: #8a7f8e; }
+.ob-popup .ob-line input { border: 0; border-bottom: 2px dotted #b9a9d4; background: transparent; outline: none; font-size: 32px; padding: 2px 4px 4px; color: var(--ink); border-radius: 0; }
+
+/* breeds: paper dogs on stands; the chosen one hops and gets a little heart flag */
+.ob-popup .ob-breeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px; padding: 6px 0 2px; }
+.ob-popup .ob-breed { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ob-popup .ob-dog { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.ob-popup .ob-dog img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 3px 3px #4a425033); }
+.ob-popup .ob-dog::after { content: ''; position: absolute; left: 22%; right: 22%; bottom: -5px; height: 8px; background: #efe3cf; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); box-shadow: 0 1px 0 #d8c8b0; }
+.ob-popup .ob-breed-name { font-size: 17px; padding: 1px 10px 3px; background: #fffdf6; box-shadow: 0 1px 3px #4a425022; transform: rotate(-2deg); }
+.ob-popup .ob-breed:has(input:checked) .ob-dog { transform: translateY(-7px); }
+.ob-popup .ob-breed:has(input:checked) .ob-breed-name { background: var(--rose); color: #fff; }
+.ob-popup .ob-breed:has(input:checked) .ob-dog::before { content: '♥'; position: absolute; right: 6%; top: -6px; z-index: 1; font-size: 18px; color: #e08795; }
+
+/* photos stand up in paper frames */
+.ob-popup .ob-photos { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ob-popup .ob-thumbs:empty { display: none; }
+.ob-popup .ob-thumb { width: 86px; height: 86px; object-fit: cover; padding: 6px; background: #fff; box-shadow: 0 3px 0 #e5d8c4, 0 6px 10px #4a425026; transform: rotate(var(--r)); }
+.ob-popup .ob-addphoto { display: grid; place-items: center; width: min(100%, 220px); height: 110px; background: #f8f1e3; border-radius: 4px; font-size: 21px; color: #6b6070;
+  box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #e2d4bf, 0 8px 14px #4a425022; }
+.ob-popup .ob-add-label::before { content: '＋ '; }
+.ob-popup .ob-thumbs:not(:empty) + .ob-addphoto { height: 52px; font-size: 18px; }
+
+/* the look */
+.ob-popup .look-preview { height: 200px; margin: 0; background: radial-gradient(ellipse 40% 9% at 50% 86%, #4a425022, #0000 70%); border: 0; border-radius: 0; }
+.ob-popup .look-fix { background: #fffdf6; padding: 10px 14px; border-radius: 4px; box-shadow: 0 3px 0 #e8dcc8, 0 6px 12px #4a425020; }
+.ob-popup .look-fix label { font-size: 17px; }
+.ob-popup .look-fix input[type=range] { accent-color: #9a88b4; }
+.ob-popup .look-fix input[type=color] { width: 46px; height: 40px; padding: 0; border: 0; background: none; }
+.ob-popup .look-fix input[type=checkbox] { width: 22px; height: 22px; accent-color: #9a88b4; }
+.ob-popup .clear-coat { align-self: center; border: 0; padding: 6px 14px; background: #efe5d6; font-size: 16px; clip-path: polygon(0 0, 100% 6%, 98% 100%, 3% 94%); }
+
+/* the period: three little calendars standing up */
+.ob-popup .ob-months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.ob-popup .ob-month { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 22px 4px 12px; background: #fff; border-radius: 4px;
+  box-shadow: 0 3px 0 #e2d4bf, 0 8px 14px #4a425024; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.ob-popup .ob-month::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 14px; border-radius: 4px 4px 0 0; background: var(--sage); }
+.ob-popup .ob-month:nth-child(1)::before { background: var(--rose); }
+.ob-popup .ob-month:nth-child(3)::before { background: var(--lav); }
+.ob-popup .ob-month b { font-weight: 400; font-size: 24px; }
+.ob-popup .ob-month span { font-size: 15px; color: #7a6f80; }
+.ob-popup .ob-month:has(input:checked) { transform: translateY(-8px) rotate(-1.5deg); box-shadow: 0 0 0 3px #9a88b4, 0 10px 16px #4a425030; }
+
+/* cut-out tags under the book */
+.ob-popup .ob-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 2px 0; }
+.ob-popup .ob-back, .ob-popup .ob-next { min-height: 48px; border: 0; padding: 8px 20px; font-size: 20px; color: var(--ink); background: #fffdf6;
+  box-shadow: 0 3px 0 #d7c8b2, 0 6px 10px #4a425026; }
+.ob-popup .ob-next { background: #f3c5cc; clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%); padding-right: 30px; }
+.ob-popup .ob-back { clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%); padding-left: 28px; }
+.ob-popup .ob-back[hidden] { display: block; visibility: hidden; }
+.ob-popup .ob-count { font-size: 17px; color: #6b6070; }
+.ob-popup .ob-error { color: #8a3a4a; font-size: 17px; }
+.ob-popup .ob-loading { font-size: 22px; color: var(--ink); }
