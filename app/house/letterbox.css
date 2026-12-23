@@ -1,0 +1,290 @@
+/* Letter box on the desk (app/house/letterbox.js). The dialog reuses .letter-desk: the same frame, desk photo, fade and
+   night photo. Everything else is drawn here: a wooden box seen from above, envelopes lying fanned inside it, the
+   unfolded letter on the stationery texture, a pencil, two paper slips. No form buttons. */
+.letter-tin { --hand: AlbumHand, AlbumHandFull, 'Malgun Gothic', cursive; }
+.lb-stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  perspective: 1100px;
+}
+:where(.lb-stage button) { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; font: inherit; }
+
+/* ---- the box: walnut-ish frame, dark felt floor */
+.lb-box {
+  --wood: #8a5631;
+  --wood-dark: #5e351b;
+  --rim: 3.6cqw;
+  position: absolute;
+  left: 17cqw;   /* [house4] (2026-12-14, user) clear of the pen on the desk's left (it ends at ~13.5cqw); was 9 / 82 */
+  width: 78cqw;
+  top: 46cqh;
+  height: 44cqh;
+  transform-style: preserve-3d;
+  animation: lb-arrive 700ms cubic-bezier(.2,.8,.25,1) 420ms both;
+}
+.lb-box.leaving { animation: lb-leave 380ms ease-in both; }
+.lb-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.6cqw;
+  background:
+    repeating-linear-gradient(.8deg, #0000 0 5px, #ffffff0a 5px 6px, #0000 6px 13px),
+    repeating-linear-gradient(-.5deg, #0000 0 17px, #3b1d0a1a 17px 18.5px, #0000 18.5px 29px),
+    linear-gradient(178deg, #a46a3f, var(--wood) 40%, #7a4a29);
+  box-shadow: 0 2.2cqw 3cqw #2b160a66, 0 .6cqw 0 var(--wood-dark), inset 0 1px 0 #ffd9a944;
+  padding: var(--rim);
+}
+.lb-inside::before {   /* the felt floor, sunk below the rim */
+  content: '';
+  position: absolute;
+  inset: var(--rim);
+  border-radius: .8cqw;
+  background: radial-gradient(120% 90% at 50% 30%, #5b4a3c, #3c2f25);
+  box-shadow: inset 0 1.4cqw 2cqw #0009, inset 0 -2px 3px #0005;
+}
+.lb-slot {
+  position: absolute;
+  inset: calc(var(--rim) + 1.2cqw) calc(var(--rim) + 2.6cqw) calc(var(--rim) + 1cqw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 1cqw;
+  opacity: 0;
+  transition: opacity 300ms ease 200ms;
+}
+.lb-slot::-webkit-scrollbar { display: none; }
+.lb-box.open .lb-slot { opacity: 1; }
+.lb-empty {
+  position: absolute;
+  inset: 40% 12% auto;
+  margin: 0;
+  text-align: center;
+  color: #e9d8bd;
+  font: 6cqw/1.2 var(--hand);
+  opacity: .85;
+}
+.lb-front {   /* a finger notch in the front rim */
+  position: absolute;
+  left: 50%;
+  bottom: .4cqw;
+  width: 14cqw;
+  height: 2.4cqw;
+  translate: -50% 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(#3c210f, #6b3f22);
+  box-shadow: inset 0 1px 2px #000a;
+  pointer-events: none;
+}
+
+/* ---- envelopes lying fanned in the box, newest on top at the front */
+.lb-env {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 1.62;
+  margin-top: -34.5cqw;   /* each older envelope shows an 8.5cqw strip with its date */
+  translate: var(--shift, 0) 0;
+  rotate: var(--tilt, 0deg);
+  border-radius: 2px;
+  background:
+    linear-gradient(#fff6e400, #fff6e400),
+    linear-gradient(rgb(250 238 214 / 70%), rgb(244 228 199 / 70%)),
+    url('./letter-paper-texture.webp') center / 140% auto;
+  box-shadow: 0 -.5cqw 1.2cqw #20100640, 0 1px 0 #0000001a, inset 0 0 0 1px #c9ad8255;
+  cursor: pointer;
+  transition: translate 280ms ease, opacity 280ms ease;
+}
+.lb-env:first-child { margin-top: 0; }
+.lb-env-flap {   /* the back flap: a shallow V, slightly darker, its edge casting a thin shadow */
+  position: absolute;
+  inset: 0 0 auto;
+  height: 52%;
+  background: linear-gradient(#efdcbb, #e6cfa8);
+  clip-path: polygon(0 0, 100% 0, 52% 100%, 48% 100%);
+  filter: drop-shadow(0 1px 0 #a98a5f);
+}
+.lb-env::after {   /* the two lower folds of the envelope */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, #0000 calc(50% - .6px), #b8996e55 50%, #0000 calc(50% + .6px)) left bottom / 50% 62% no-repeat,
+    linear-gradient(to top left, #0000 calc(50% - .6px), #b8996e55 50%, #0000 calc(50% + .6px)) right bottom / 50% 62% no-repeat;
+  pointer-events: none;
+}
+.lb-env-date {
+  position: absolute;
+  top: 1.4cqw;
+  left: 6%;
+  z-index: 1;
+  color: #4d463d;
+  font: 6.4cqw/1 var(--hand);
+  text-shadow: -.3px -.3px #fff8e8b0, .35px .4px #6b553a40;
+  rotate: -1.5deg;
+}
+.lb-env.lifted { opacity: 0; translate: var(--shift, 0) -6cqw; }
+.lb-env:focus-visible { outline: 2px solid #f6e2be; outline-offset: 2px; }
+
+/* ---- the lid: hinged at the back, swings up and away */
+.lb-lid {
+  position: absolute;
+  inset: -.8cqw;
+  transform-origin: 50% 0;
+  transform: rotateX(0deg);
+  transition: transform 700ms cubic-bezier(.45,.05,.3,1);
+  cursor: pointer;
+  z-index: 50;
+  transform-style: preserve-3d;
+}
+.lb-lid-top {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 2cqw;
+  background:
+    radial-gradient(40% 22% at 50% 50%, #0000 60%, #0000),
+    repeating-linear-gradient(.7deg, #0000 0 7px, #ffffff0b 7px 8px, #0000 8px 19px),
+    repeating-linear-gradient(-.6deg, #0000 0 14px, #3b1d0a1f 14px 15.5px, #0000 15.5px 31px),
+    repeating-linear-gradient(.2deg, #0000 0 41px, #3b1d0a14 41px 44px, #0000 44px 67px),
+    linear-gradient(170deg, #a8703f, #8a5631 45%, #74431f);
+  box-shadow: 0 2.6cqw 3.6cqw #2b160a73, 0 .9cqw 0 #4f2c15, inset 0 1px 0 #ffd9a955,
+    inset 0 0 0 1.6cqw #00000010, inset 0 0 0 1.9cqw #ffffff0d;
+  backface-visibility: hidden;
+}
+.lb-label {   /* a paper label in a small brass frame */
+  padding: 2.2cqw 7cqw 1.6cqw;
+  color: #4e463b;
+  background:
+    linear-gradient(rgb(250 239 214 / 78%), rgb(240 223 190 / 78%)),
+    url('./letter-paper-texture.webp') center / cover;
+  border-radius: 1px;
+  box-shadow: 0 0 0 1.1cqw #c9a45e, 0 0 0 1.4cqw #8a6a2c, 0 .9cqw 1.4cqw #2b160a66, inset 0 0 0 1px #00000014;
+  font: 11cqw/1 var(--hand);
+  rotate: -1deg;
+}
+.lb-box.open .lb-lid { transform: translate(33cqw, -47cqh) rotate(7deg); pointer-events: none; }   /* lifted off and set aside, up on the right */
+
+/* ---- reading: the letter out of its envelope */
+.lb-reading { position: absolute; inset: 0; z-index: 2; }
+.lb-reading[hidden] { display: none; }
+.lb-paper {
+  --letter-paper-tint: rgb(255 246 225 / 36%);
+  --letter-graphite: #504c45;
+  --letter-indent-light: rgb(255 249 231 / 68%);
+  --letter-indent-dark: rgb(82 65 47 / 30%);
+  --letter-line-height: clamp(18px, 3.2cqh, 23px);
+  position: absolute;
+  left: 56cqw;   /* [house4] a little right of the middle: clear of the pen (was 50%, 80cqw) */
+  top: 4cqh;
+  width: min(76cqw, calc(76cqh * 210 / 297));
+  aspect-ratio: 210 / 297;
+  margin-left: calc(min(76cqw, calc(76cqh * 210 / 297)) / -2);
+  box-sizing: border-box;
+  padding: 5.5cqw 6cqw;
+  overflow-y: auto;
+  scrollbar-width: none;
+  transform-origin: 50% 0;
+  outline: none;
+  background-color: #fff5e4;
+  background-image: linear-gradient(var(--letter-paper-tint), var(--letter-paper-tint)), url('./letter-paper-texture.webp');
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 1.4cqw 3cqw #2b160a55, 0 0 1px #0004;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: rotate 200ms ease, scale 200ms ease;
+}
+.lb-paper.held { rotate: -1.2deg; scale: .985; }
+.lb-crease {   /* the two folds it kept from the envelope */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#0000 calc(33.3% - 3px), #00000010 calc(33.3% - 1px), #ffffff70 33.3%, #0000 calc(33.3% + 3px)),
+    linear-gradient(#0000 calc(66.6% - 3px), #ffffff60 calc(66.6% - 1px), #00000012 66.6%, #0000 calc(66.6% + 3px));
+}
+.lb-date {
+  display: block;
+  margin-bottom: 1.6cqw;
+  text-align: right;
+  color: #6f5944;
+  font: 5.6cqw/1.1 var(--hand);
+}
+.lb-paper [hidden] { display: none !important; }   /* .letter-body sets display: block */
+.lb-paper .letter-text, .lb-paper .letter-body { margin: 0; font-size: max(16px, 4.6cqw); }
+.lb-paper .letter-body {
+  min-height: calc(100% - 9cqw);
+  padding: 0;
+  caret-color: var(--letter-graphite);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---- the pencil lying on the desk below the letter; it moves onto the letter while writing */
+.lb-pencil {
+  position: absolute;
+  left: 8cqw;
+  top: 92.5cqh;
+  width: 40cqw;
+  rotate: -6deg;
+  filter: drop-shadow(.8cqw 1.4cqw 1cqw #2b160a55);
+  cursor: pointer;
+  transition: left 500ms ease, top 500ms ease, rotate 500ms ease, filter 500ms ease;
+  z-index: 3;
+}
+.lb-pencil svg { display: block; width: 100%; height: auto; }
+.lb-pencil.writing {
+  left: 50cqw;
+  top: calc(4cqh + min(76cqw, calc(76cqh * 210 / 297)) * 297 / 210 - 9cqw);
+  rotate: -38deg;
+  filter: drop-shadow(1.6cqw 2.6cqw 1.4cqw #2b160a44);
+}
+
+/* ---- long press: two torn paper slips */
+.lb-slips {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(4cqh + min(76cqw, calc(76cqh * 210 / 297)) * 297 / 210 - 16cqw);
+  display: flex;
+  justify-content: center;
+  gap: 6cqw;
+  z-index: 4;
+}
+.lb-slips[hidden] { display: none; }
+.lb-slip {
+  padding: 2.4cqw 5cqw 1.8cqw;
+  color: #4e463b;
+  background: linear-gradient(rgb(250 239 214 / 80%), rgb(240 223 190 / 80%)), url('./letter-paper-texture.webp') center / cover;
+  clip-path: polygon(0 4%, 9% 0, 22% 5%, 37% 1%, 51% 4%, 66% 0, 80% 5%, 92% 1%, 100% 5%, 99% 96%, 86% 100%, 70% 95%, 55% 100%, 41% 96%, 27% 100%, 12% 95%, 1% 100%);
+  font: 7cqw/1 var(--hand);
+  filter: drop-shadow(0 1cqw 1cqw #2b160a55);
+  animation: lb-slip-in 300ms ease-out both;
+}
+.lb-slip-throw { rotate: -4deg; color: #7c3b2c; }
+.lb-slip-keep { rotate: 3deg; animation-delay: 80ms; }
+
+/* ---- night: the desk's own night photo comes from .letter-desk.night; the box and paper warm and dim with it */
+.letter-tin.night .lb-box { filter: brightness(.74) saturate(.9) sepia(.12); }
+.letter-tin.night .lb-paper {
+  --letter-paper-tint: rgb(204 170 127 / 45%);
+  --letter-graphite: #49453e;
+  --letter-indent-light: rgb(255 235 202 / 52%);
+  background-color: #e7d4b8;
+}
+.letter-tin.night :is(.lb-pencil, .lb-slip) { filter: brightness(.8) drop-shadow(0 1cqw 1cqw #1a0d0566); }
+
+@keyframes lb-arrive { from { opacity: 0; translate: 0 8cqh; } to { opacity: 1; translate: 0 0; } }
+@keyframes lb-leave { to { opacity: 0; translate: 0 8cqh; } }
+@keyframes lb-slip-in { from { opacity: 0; translate: 0 2cqh; } }
+@media (prefers-reduced-motion: reduce) {
+  .letter-tin:not(.preview-motion) :is(.lb-box, .lb-slip) { animation: none; }
+  .letter-tin:not(.preview-motion) :is(.lb-lid, .lb-pencil, .lb-env, .lb-slot) { transition: none; }
+}

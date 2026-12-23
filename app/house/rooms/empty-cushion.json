@@ -1,0 +1,82 @@
+{
+ "poodle": {
+  "day": {
+   "file": "rooms/empty-cushion-poodle-day.webp",
+   "box": [
+    24.21,
+    722.12,
+    415.1,
+    277.74
+   ]
+  },
+  "night": {
+   "file": "rooms/empty-cushion-poodle-night.webp",
+   "box": [
+    25.0,
+    722.0,
+    415.0,
+    279.0
+   ]
+  }
+ },
+ "jindo": {
+  "day": {
+   "file": "rooms/empty-cushion-jindo-day.webp",
+   "box": [
+    24.81,
+    721.57,
+    413.79,
+    279.2
+   ]
+  },
+  "night": {
+   "file": "rooms/empty-cushion-jindo-night.webp",
+   "box": [
+    24.81,
+    721.57,
+    413.79,
+    279.2
+   ]
+  }
+ },
+ "corgi": {
+  "day": {
+   "file": "rooms/empty-cushion-corgi-day.webp",
+   "box": [
+    24.81,
+    721.57,
+    413.79,
+    279.2
+   ]
+  },
+  "night": {
+   "file": "rooms/empty-cushion-corgi-night.webp",
+   "box": [
+    24.81,
+    721.57,
+    413.79,
+    279.2
+   ]
+  }
+ },
+ "border-collie": {
+  "day": {
+   "file": "rooms/empty-cushion-border-collie-day.webp",
+   "box": [
+    24.81,
+    721.57,
+    413.79,
+    279.2
+   ]
+  },
+  "night": {
+   "file": "rooms/empty-cushion-border-collie-night.webp",
+   "box": [
+    24.81,
+    721.95,
+    413.79,
+    278.1
+   ]
+  }
+ }
+}

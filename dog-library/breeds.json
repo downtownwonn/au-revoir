@@ -1,0 +1,90 @@
+{
+  "library": "Au revoir official dog library",
+  "version": "1.0",
+  "date": "2026-11-29",
+  "runtime": "runtime/ (dog-breed-experiment/runtime + dog-pipeline/runtime merge, see README.md)",
+  "breeds": [
+    {
+      "id": "milk", "name": "푸들 (밀크)", "breed": "toy poodle (white)", "folder": "milk",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "milk.character.json" },
+      "status": "confirmed",
+      "source": "dog-breed-experiment/pose-test/milk (copy of dog-pipeline/work/milk-final + shoulder blades, paw-paint, head-seam weights)",
+      "original": "dog-pipeline/work/milk-final + dog-pipeline/runtime-milk-final (frozen, kept untouched)",
+      "bodyPreset": "milk (normal + jindo-style sleep only, half neck slide)",
+      "lieSleep": { "lie": "original", "sleep": "jindo-style (neck slide x0.5)" },
+      "mouth": "none (no jaw bone)",
+      "heightMeters": null, "heightNote": "no height: shown at 3.6 garden units (v1.0 size, Milk 0.40 m assumed)",
+      "confirmed": ["Animation 6th round (straight fore legs in sit / lie / sleep)", "sleep pose: jindo-style, half neck slide (2026-11-28)", "paw beans 1.4x (rig.pawPaint.padScale)"],
+      "knownIssues": ["playBow: rump high, fore pads face forward (4th round as is)", "paw beans: toe beans touch the big pad a little at 1.4x, slightly off-centre, a white gloss line"]
+    },
+    {
+      "id": "dachshund", "name": "닥스훈트", "breed": "dachshund", "folder": "dachshund",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "dachshund.character.json" },
+      "status": "included-as-is",
+      "statusNote": "Included in the official library as currently implemented (user decision 2026-11-29). Unfinished motions are recorded below and were NOT changed in the integration.",
+      "source": "dog-pipeline/work/dachshund (5th run)",
+      "bodyPreset": "longLow (auto from proportions)",
+      "lieSleep": { "lie": "original (undecided)", "sleep": "original (undecided)" },
+      "mouth": "none (no jaw bone)",
+      "heightMeters": 0.30, "heightNote": "assumed, owner input needed",
+      "confirmed": [],
+      "knownIssues": [
+        "sleep: the chin does not reach the floor (23% of hip height; neck joint position)",
+        "stretch: the chest hardly goes down (needs a fore-leg fold)",
+        "ground sniff: nose about 24% of height above the floor",
+        "sit: rump touches but the body stays almost level",
+        "playBow: rump high, fore pads face forward (4th round as is)",
+        "a very faint line along the middle of the back (likely a texture seam, unconfirmed)",
+        "lie / sleep combination not chosen by the user yet (jindo-style test: head stays high, chin 0.41)"
+      ]
+    },
+    {
+      "id": "corgi", "name": "웰시코기", "breed": "Welsh corgi", "folder": "corgi",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "corgi.character.json" },
+      "status": "confirmed",
+      "source": "dog-pipeline/work/corgi",
+      "bodyPreset": "normal (auto)",
+      "lieSleep": { "lie": "original", "sleep": "original" },
+      "mouth": "cavity method (dog-pipeline): open panting mouth, closes asleep",
+      "heightMeters": 0.40, "heightNote": "assumed, owner input needed",
+      "confirmed": ["eyes, mouth, mouth inside, fore paws (replantFore) checked by the user"],
+      "knownIssues": ["very close side view with the mouth open: a little salmon palate colour (modelled colour, kept)", "a tiny bright spot on the upper gum seen from the side"]
+    },
+    {
+      "id": "pom", "name": "포메라니안", "breed": "Pomeranian", "folder": "pom",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "pom.character.json" },
+      "status": "confirmed",
+      "source": "dog-pipeline/work/pom",
+      "bodyPreset": "normal (auto; 'smallFluffy' is designed only)",
+      "lieSleep": { "lie": "original", "sleep": "original" },
+      "mouth": "cavity method (dog-pipeline)",
+      "heightMeters": 0.28, "heightNote": "assumed, owner input needed",
+      "confirmed": ["eyes (fill + mirror), whole tail, soles (soleFur), mouth and mouth inside checked by the user"],
+      "knownIssues": ["sit / lie: some rump fur goes below the floor", "stretch: fore paws off the floor in 35% of frames (under 1% of height)", "rig check warns 'four legs' (hind 120/98 vertices) - harmless"]
+    },
+    {
+      "id": "jindo", "name": "진돗개", "breed": "Jindo", "folder": "jindo",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "jindo.character.json" },
+      "status": "confirmed",
+      "source": "dog-breed-experiment/jindo",
+      "bodyPreset": "jindo",
+      "lieSleep": { "lie": "jindo-style", "sleep": "jindo-style" },
+      "mouth": "region method (dog-breed-experiment): dark inside, corner plugs, mid blade",
+      "heightMeters": 0.55, "heightNote": "assumed, owner input needed",
+      "confirmed": ["lie / sleep / sit poses rounds 5-14", "tail cut from the back", "paw beans", "mouth closes asleep"],
+      "knownIssues": ["ground sniff: nose does not reach the floor (chin 0.3-0.45)", "sprint belly sway 26 (milk 17)", "mouth closed: small white tooth bit at the corners, thin line at the front teeth"]
+    },
+    {
+      "id": "border-collie", "name": "보더콜리", "breed": "Border collie", "folder": "border-collie",
+      "files": { "model": "model.glb", "rig": "rig.json", "character": "border-collie.character.json" },
+      "status": "confirmed",
+      "source": "dog-breed-experiment/border-collie",
+      "bodyPreset": "borderCollie (+ jindo-style sleep only)",
+      "lieSleep": { "lie": "original", "sleep": "jindo-style" },
+      "mouth": "region method (dog-breed-experiment)",
+      "heightMeters": 0.53, "heightNote": "assumed, owner input needed",
+      "confirmed": ["sleep: jindo-style (user choice 2026-11-28)", "paw beans"],
+      "knownIssues": ["mouth closed: a thin pink bit (tongue tip) at the front", "a little shoulder-fur stripe in the sleep"]
+    }
+  ]
+}

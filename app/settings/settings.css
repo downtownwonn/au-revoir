@@ -1,0 +1,143 @@
+.app-settings-gear {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(9px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff6e7;
+  text-shadow: 0 1px 3px #30251e, 0 1px 6px #30251ec0;
+  font: 24px system-ui;
+  cursor: pointer;
+}
+html:not(.service) .app-settings-gear { top: calc(max(10px, env(safe-area-inset-top)) + 92px); }
+.app-settings {
+  position: fixed;
+  inset: var(--map-top, 0px) auto auto var(--map-left, 0px);
+  box-sizing: border-box;
+  width: var(--map-width, 100vw);
+  height: var(--map-height, 100dvh);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #fcf6eb;
+  color: #4b4038;
+  overflow: hidden;
+  font: 14px/1.55 system-ui, "Malgun Gothic", sans-serif;
+}
+.app-settings::backdrop { background: transparent; }
+.app-settings-card { display: flex; flex-direction: column; height: 100%; }
+.app-settings header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: max(12px, env(safe-area-inset-top)) max(19px, env(safe-area-inset-right)) 12px max(19px, env(safe-area-inset-left));
+  border-bottom: 1px solid #e6dacc;
+}
+.app-settings h1 { margin: 0; font-size: 21px; font-weight: 650; }
+.app-settings-scroll {
+  flex: 1;
+  overflow: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding: 5px max(17px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(17px, env(safe-area-inset-left));
+}
+.app-settings details + details { border-top: 1px solid #e6dacc; }
+.app-settings summary { padding: 11px 3px; min-height: 22px; font-weight: 650; cursor: pointer; }
+.app-setting-body { padding: 0 3px 12px; }
+.app-setting-body p { margin: 4px 0 10px; }
+.app-settings button, .app-photo-pick {
+  border: 1px solid #e4d5c1;
+  border-radius: 10px;
+  background: #fffaf1;
+  color: inherit;
+  min-height: 40px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.app-settings [data-close] { min-height: 44px; padding: 0 12px; }
+.app-settings button[aria-pressed=true] { border-color: #785d48; background: #eaddc8; }
+.app-theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.app-theme-grid button { display: grid; gap: 3px; padding: 4px; font-size: 13px; text-align: center; }
+.app-theme-grid img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.app-volume { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; margin: 3px 0; }
+.app-volume input { grid-column: span 2; width: 100%; height: 27px; margin: 0; touch-action: pan-y; }
+.app-settings input { accent-color: #8d6a50; }
+.app-settings :is(select, input:not([type=range],[type=checkbox],[type=file])) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #e4d5c1;
+  border-radius: 8px;
+  min-height: 37px;
+  padding: 3px 7px;
+  background: #fffaf1;
+}
+.app-quality { display: flex; gap: 7px; }
+.app-profile > label, .app-profile fieldset > label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.app-profile input, .app-profile select { min-width: 0; max-width: 66%; }
+.app-profile fieldset { border: 1px solid #e4d5c1; border-radius: 9px; margin: 10px 0; padding: 8px; }
+.app-profile legend { padding: 0 4px; }
+.app-profile .app-trait { display: grid; grid-template-columns: 64px 1fr 64px; text-align: center; }
+.app-trait input { width: 100%; max-width: 100%; touch-action: pan-y; }
+.app-habits { display: grid; grid-template-columns: 1fr 1fr; }
+.app-habits label, .app-check { display: flex; align-items: center; gap: 6px; min-height: 38px; }
+.app-photo-pick { display: inline-flex; align-items: center; position: relative; }
+.app-photo-pick input { position: absolute; opacity: 0; inset: 0; width: 100%; }
+.app-photo-pick:focus-within { outline: 2px solid #785d48; }
+.app-look-preview { display: flex; gap: 5px; }
+.app-look-preview img { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; margin-top: 8px; }
+.app-look-editor output { display: block; margin: 5px 0; }
+.app-setting-note { color: #6f6055; font-size: 13px; }
+.app-settings a { color: #73533e; }
+[data-settings-night] .app-settings {
+  --settings-paper: #332a25;
+  --settings-control: #48382e;
+  --settings-line: #72594a;
+  --settings-ink: #fff0da;
+  --settings-muted: #d6bfa8;
+  color-scheme: dark;
+  background: var(--settings-paper);
+  color: var(--settings-ink);
+  border-color: var(--settings-line);
+}
+[data-settings-night] .app-settings :is(header, details, fieldset) { border-color: var(--settings-line); }
+[data-settings-night] .app-settings :is(button, .app-photo-pick, select, input:not([type=range],[type=checkbox],[type=file])) {
+  color: inherit;
+  background: var(--settings-control);
+  border-color: var(--settings-line);
+}
+[data-settings-night] .app-settings button[aria-pressed=true] { background: #6b5140; border-color: #c5a384; }
+[data-settings-night] .app-settings :is(a, .app-setting-note) { color: var(--settings-muted); }
+[data-settings-night] .app-settings [data-reset-go] { color: #ffb9a8; }
+.app-settings [data-reset-confirm] { margin-top: 9px; }
+.app-settings [data-reset-go] { color: #8a382f; }
+.demo-environment { display: grid; gap: 5px; margin-top: 8px; }
+.demo-environment label { display: grid; align-items: center; grid-template-columns: 34px 1fr; gap: 4px; }
+.demo-environment select { min-width: 0; font: inherit; }
+.demo-environment-launcher {
+  position: absolute;
+  left: max(9px, env(safe-area-inset-left));
+  top: calc(max(10px, env(safe-area-inset-top)) + 96px);
+  z-index: 21;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: #fffaf3ee;
+  color: #4a4250;
+  font: 12px/1.4 system-ui, "Malgun Gothic", sans-serif;
+}
+.demo-environment-launcher summary { cursor: pointer; }
+
+/* [ob4] favourite places / play: any number */
+.app-multi { margin-bottom: 6px; }
+.app-multi > span { display: block; margin: 2px 0; }
+
+/* [backup] */
+.app-backup output { display: block; margin: 8px 0; min-height: 1.4em; }
+.app-backup .app-photo-pick { margin-left: 4px; }
+.app-settings [data-restore-go] { color: #8a382f; }
+[data-settings-night] .app-settings [data-restore-go] { color: #ffb9a8; }

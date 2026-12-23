@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Au revoir</title>
+<link rel="icon" href="./pwa/favicon.png">
+<link rel="apple-touch-icon" href="./pwa/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#e6e5d8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Au revoir">
+<script>performance.setResourceTimingBufferSize?.(3000);   /* [pwa] the list of loaded files for the installed app's cache */</script>
+<link rel="stylesheet" href="./welcome.css">
+<link rel="stylesheet" href="./settings/settings.css">
+<style>
+  @font-face { font-family: AlbumHand; src: url('./house/album-hand.woff?v=2') format('woff'); font-display: swap; }
+  @font-face { font-family: AlbumHandFull; src: url('./house/album-hand-full.woff2') format('woff2'); font-display: swap; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e6e5d8; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #map-hud {
+    position: fixed; left: var(--map-left, 0px); top: var(--map-top, 0px);
+    width: var(--map-width, 100vw); height: var(--map-height, 100dvh);
+    transform: translateZ(0); overflow: hidden; z-index: 2; pointer-events: none;
+    container-type: inline-size;
+  }
+  #map-hud > * { pointer-events: auto; }
+  .service #map-hud :is(#mmb, #mmp), .service #papercraft-safe { display: none; }
+  #map-hud .vc-btns { right: max(12px, env(safe-area-inset-right)); }
+  .frame-hud { position: absolute; left: 50%; top: max(8px, env(safe-area-inset-top)); transform: translateX(-50%); padding: 3px 8px; background: #fffaf3ee; color: #40374a; font: 12px system-ui; border-radius: 9px; }
+  #map-hud :is(.gt-sheet, .ia-sheet) { max-height: calc(var(--map-height, 100dvh) * .25); }
+  @container (max-width: 400px) {
+    #map-hud .gt-seg button { padding: 4px 7px; font-size: 12px; }
+    #map-hud .gt-mini { padding: 4px 8px; font-size: 12px; }
+    #map-hud .gt-quick label { font-size: 11px; }
+  }
+  #mm { position: fixed; right: max(9px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 46px); z-index: 20; text-align: right; }
+  #mmb { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fffaf3e6; font-size: 18px; box-shadow: 0 2px 8px #4a425022; }
+  #mmp { position: relative; margin-top: 6px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px #4a425033; line-height: 0; }
+  #mmd { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #e0566f; box-shadow: 0 0 0 2px #fff; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "../world/base/papercraft/", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="map-hud"><div id="mm"></div></div>
+<script>/* [timelapse] the presentation time-lapse (app/timelapse.js) runs on a copy: put the owner's real progress back on every load outside the running time-lapse (✕, a new or closed tab), before progress.js reads it */
+try { const B = 'au-revoir-timelapse-backup', R = 'au-revoir-timelapse', b = localStorage.getItem(B);
+  if (b && ['starting', 'running'].includes(sessionStorage.getItem(R)) && /[?&]demo=1(&|$)/.test(location.search)) { sessionStorage.setItem(R, 'running'); window.__timelapse = { active: true }; }   /* active before the service rule's first tick; a reload (F5) resumes the time-lapse; ✕ ('leaving'), a new tab or a closed tab restores */
+  else { if (b) { const o = JSON.parse(b); for (const k in o) o[k] == null ? localStorage.removeItem(k) : localStorage.setItem(k, o[k]); localStorage.removeItem(B); } sessionStorage.removeItem(R); } } catch (e) {}</script>
+<script type="module" src="./welcome.js"></script>
+<script type="module" src="./pwa/pwa.js"></script>
+</body>
+</html>

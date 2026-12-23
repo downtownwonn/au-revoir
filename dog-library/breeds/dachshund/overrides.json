@@ -1,0 +1,36 @@
+{
+ "_comment": "ASSUMED values for the first test (not confirmed by the owner): standing height to the head top; short coat",
+ "heightMeters": 0.3,
+ "furLength": "short",
+ "padColor": "#2a201d",
+ "bellySkin": "#c99b84",
+ "eyesVerified": {
+  "eyes": [
+   {
+    "side": 1,
+    "centre": [
+     0.089,
+     0.396,
+     0.706
+    ],
+    "r": 0.033,
+    "lidScale": 1,
+    "lidTop": 0.95,
+    "browDrop": 0
+   },
+   {
+    "side": -1,
+    "centre": [
+     -0.095,
+     0.397,
+     0.702
+    ],
+    "r": 0.035,
+    "lidScale": 1,
+    "lidTop": 0.95,
+    "browDrop": 0
+   }
+  ],
+  "note": "v4 detection on run 3 (independent sides, asymmetry 1 % of head length); run 4: lid starts at the eye boundary (lidTop) and leaves the brow markings alone (browDrop 0), checked on the face close-up"
+ }
+}

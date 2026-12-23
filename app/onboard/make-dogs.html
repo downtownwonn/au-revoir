@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Au revoir: renders the onboarding's breed cut-outs (app/onboard/dogs/<id>.png) from the dog library, transparent,
+     three-quarter view. Open /app/onboard/make-dogs.html, then save window.__dogs[id] (data URLs). Re-run when a breed changes. -->
+<meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<canvas id="c" width="900" height="900" style="width:256px;height:256px;background:#eee"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadBreeds, loadDog } from '../../dog-library/index.js';
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setClearColor(0x000000, 0); renderer.toneMapping = THREE.NeutralToneMapping;
+const scene = new THREE.Scene(), env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const key = new THREE.DirectionalLight('#fff4ea', 2.2); key.position.set(-2.5, 4, 3);
+const fill = new THREE.DirectionalLight('#e8ecff', 0.7); fill.position.set(3, 1.5, -2);
+scene.add(key, fill, new THREE.HemisphereLight('#ffffff', '#d8d0c4', 0.75));
+const camera = new THREE.PerspectiveCamera(26, 1, 0.01, 50);
+window.__dogs = {};
+// crop to the dog (alpha > 8) and fit it into 320 x 240, standing on the bottom edge (8 px margin)
+function crop(src) {
+  const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  const a = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (a[(y * c.width + x) * 4 + 3] > 8) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.min(300 / w, 220 / h), o = document.createElement('canvas'); o.width = 320; o.height = 240;
+  const og = o.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(c, x0, y0, w, h, (320 - w * s) / 2, 240 - h * s - 8, w * s, h * s);
+  return o.toDataURL('image/png');
+}
+for (const b of await loadBreeds()) {
+  const d = await loadDog(b.id, { env, standHeight: 1.8, ignoreHeight: true }); scene.add(d.root);
+  for (let i = 0; i < 30; i++) d.update(1 / 30);
+  const box = new THREE.Box3().setFromObject(d.root), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.y, s.z) * 1.4, yaw = 0.95;
+  camera.position.set(c.x + Math.sin(yaw) * r / Math.tan(13 * Math.PI / 180), c.y + r * 0.35, c.z + Math.cos(yaw) * r / Math.tan(13 * Math.PI / 180)); camera.lookAt(c);
+  renderer.render(scene, camera); window.__dogs[b.id] = crop(canvas); scene.remove(d.root);
+}
+window.__done = true;
+</script>

@@ -1,0 +1,79 @@
+/* Au revoir - first-run setup, shared base (2026-12-11). The two skins: onboard/paper.css (?ui=paper, default) and
+   onboard/popup.css (?ui=popup). Steps and fields: welcome.js. */
+.welcome-screen.ob {
+  position: fixed; inset: 0; z-index: 100; color-scheme: light; color: #4a4440;
+  font: 16px/1.5 AlbumHand, AlbumHandFull, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  transition: opacity .7s ease;
+}
+.ob.ob-gone { opacity: 0; pointer-events: none; }
+.ob .ob-stage {
+  position: absolute; left: 0; right: 0; top: 0; height: var(--ob-h, 100dvh); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; align-items: center;
+  padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom)); box-sizing: border-box;
+}
+/* one phone screen per step (2026-12-12): the book fills the visible height (dvh; with the keyboard open, the visual
+   viewport: welcome.js sets --ob-h), the page takes what the bottom bar leaves, the look preview takes what the page leaves */
+.ob .ob-book { position: relative; box-sizing: border-box; width: min(100%, 400px); height: 100%; max-height: 820px; margin: auto 0;
+  display: flex; flex-direction: column; }
+.ob .ob-page { flex: 1 1 auto; min-height: 0 !important; }
+.ob .ob-nav { flex: none; }
+.ob .ob-look .look-preview { flex: 1 1 0; min-height: 96px; height: auto !important; }
+.ob .look-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ob .look-fix label { min-height: 38px; }
+.ob .look-fix input[type=range] { height: 38px; }
+/* [ob3] (2026-12-13, user: hundreds of photos spilled over the buttons) a small fanned pile of the first four + a count;
+   the pile has a fixed box, so any number of photos keeps the page's size */
+.ob .ob-thumbs { position: relative; display: block; flex: none; width: min(100%, 250px); height: clamp(96px, 19dvh, 160px); margin: 0 auto; }
+.ob .ob-thumbs:empty { display: none; }
+.ob .ob-thumb { position: absolute; left: 50%; top: 50%; box-sizing: border-box; width: clamp(72px, 14dvh, 118px) !important; height: clamp(72px, 14dvh, 118px) !important;
+  transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0)); }
+.ob .ob-more { position: absolute; right: -6px; bottom: -4px; z-index: 20; font-size: 26px; line-height: 1; padding: 6px 10px 4px; background: #fffdf7; border-radius: 3px;
+  box-shadow: 0 1px 3px #5a3a1a40; transform: rotate(-4deg); }
+.ob .ob-page[hidden] { display: none !important; }
+.ob .ob-choice-opts label { display: inline-flex; min-width: 40px; min-height: 40px; align-items: center; justify-content: center; }
+.ob h1 { margin: 0; font-weight: 400; }
+.ob p { margin: 0; }
+.ob input, .ob button { font: inherit; color: inherit; }
+.ob button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ob button:disabled { opacity: .45; cursor: default; }
+.ob .ob-breed input, .ob .ob-month input, .ob .ob-addphoto input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ob .ob-breed, .ob .ob-month, .ob .ob-addphoto { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ob .ob-error:empty { display: none; }
+.ob .ob-error { color: #8a3a3a; text-align: center; margin-top: 8px; }
+.ob .ob-loading { margin: auto; text-align: center; font-size: 22px; }
+/* the look step (setup-look.js markup) */
+.ob .look-preview { position: relative; height: 220px; margin: 6px 0 2px; }
+.ob .look-preview canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.ob .look-hint { position: absolute; right: 8px; bottom: 4px; font-size: 14px; opacity: .7; pointer-events: none; }
+.ob .look-fix label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block: 6px; }
+.ob .look-fix input[type=range] { width: 55%; margin: 0; }
+.ob .clear-coat { display: block; margin: 6px auto 0; }
+.ob .reference-status:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .ob *, .ob *::before, .ob *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+/* [opening2] one phone layout everywhere (2026-12-13, user): on a computer the onboarding sits in the same centred 9:16
+   frame as the map, the house and the chat (the largest 9:16 box in the window); touch phones fill the screen as before */
+:root { --frame-w: min(100vw, 56.25dvh); --frame-h: min(100dvh, 177.7778vw);
+  --frame-left: calc((100vw - var(--frame-w)) / 2); --frame-top: calc((100dvh - var(--frame-h)) / 2); }
+@media not ((pointer: coarse) and (max-width: 900px)) {
+  .welcome-screen.ob { inset: auto; left: var(--frame-left); top: var(--frame-top); width: var(--frame-w); height: var(--frame-h); overflow: hidden; }
+  .welcome-screen.ob .ob-stage { height: 100%; }
+}
+.welcome-load-error { position: fixed; left: 16px; right: 16px; bottom: 24px; z-index: 120; color: #7e303a; background: #fffaf2; border-radius: 10px; padding: 10px 14px; font: 15px/1.4 system-ui, sans-serif; }
+/* [ob5] (2026-12-14, user) the title screen (app/onboard/splash.js): the owner's logo centred on warm paper, a gentle fade in
+   and out; on a computer inside the same 9:16 frame as the rest of the app */
+.splash { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 80% at 50% 46%, #fdfaf3 0%, #f6efe2 62%, #eee5d4 100%); opacity: 0; transition: opacity .9s ease; }
+.splash.in { opacity: 1; }
+.splash.out { opacity: 0; pointer-events: none; }
+.splash-logo { width: min(86%, 400px); transform: translateY(8px) scale(.985); transition: transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+.splash.in .splash-logo { transform: none; }
+.splash-art { display: block; width: 100%; height: auto; }
+@media not ((pointer: coarse) and (max-width: 900px)) {
+  .splash { inset: auto; left: var(--frame-left); top: var(--frame-top); width: var(--frame-w); height: var(--frame-h); }
+}
+@media (prefers-reduced-motion: reduce) { .splash, .splash-logo { transition-duration: .2s; } }
+/* [ob6] (2026-12-15) the title screen: the owner's image, a very slow 1.5 px float once it is in (no arm animation) */
+.splash-own { image-rendering: auto; }
+.splash.in .splash-own { animation: splash-float 5.5s ease-in-out 1.8s infinite; }
+@keyframes splash-float { 50% { transform: translateY(-1.5px); } }
+@media (prefers-reduced-motion: reduce) { .splash.in .splash-own { animation: none; } }

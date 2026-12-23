@@ -1,0 +1,246 @@
+[data-stationery] {
+  --stationery-tint: rgb(255 246 225 / 36%);
+  --stationery-night: rgb(204 170 127 / 45%);
+  --stationery-detail: none;
+  --stationery-edge: none;
+  --stationery-detail-size: 65px 65px;
+  --stationery-detail-position: right 9px top 7px;
+  --stationery-rule: #9a795442;
+  --stationery-column-rule: transparent;
+}
+
+[data-stationery="grid"] {
+  --stationery-tint: #f1f2db8c;
+  --stationery-night: #c1a77b77;
+  --stationery-rule: #77847045;
+  --stationery-column-rule: var(--stationery-rule);
+}
+
+[data-stationery="kraft"] {
+  --stationery-tint: #b4814da6;
+  --stationery-night: #9c6c3eb5;
+  --stationery-detail: url("./papers/stamp.svg");
+  --stationery-detail-size: 47px 42px;
+  --stationery-detail-position: right 10px top 4px;
+}
+
+[data-stationery="airmail"] {
+  --stationery-tint: #cddeea86;
+  --stationery-night: #aaa99c96;
+  --stationery-rule: #66839846;
+  --stationery-edge: repeating-linear-gradient(135deg, #7d9aae9e 0 7px, #f3ebdcb8 7px 14px,
+    #b4857b95 14px 21px, #f3ebdcb8 21px 28px);
+}
+
+[data-stationery="floral"] {
+  --stationery-tint: #f4e5dd91;
+  --stationery-night: #c89f8796;
+  --stationery-detail: url("./papers/sprig.svg");
+  --stationery-detail-position: right 4px top 1px;
+  --stationery-rule: #a5817943;
+}
+
+[data-stationery="vintage"] {
+  --stationery-tint: #eadbb582;
+  --stationery-night: #c6a16d91;
+  --stationery-detail: linear-gradient(90deg, transparent 0 8%, #9f635567 8% calc(8% + 1px),
+    transparent calc(8% + 1px) calc(8% + 3px), #9f63553d calc(8% + 3px) calc(8% + 4px), transparent calc(8% + 4px));
+  --stationery-detail-size: 100% 100%;
+  --stationery-detail-position: center;
+}
+
+/* [house4] (2026-12-14, user) two papers with a little dog: soft line art drawn on the whole sheet (210 x 297) */
+[data-stationery="puppy"] {
+  --stationery-tint: #f6e6d68f;
+  --stationery-night: #c9a07e96;
+  --stationery-detail: url("./papers/puppy.svg");
+  --stationery-detail-size: 100% 100%;
+  --stationery-detail-position: center;
+  --stationery-rule: #a5817945;
+}
+[data-stationery="pawball"] {
+  --stationery-tint: #e6eedb8c;
+  --stationery-night: #b7a98096;
+  --stationery-detail: url("./papers/pawball.svg");
+  --stationery-detail-size: 100% 100%;
+  --stationery-detail-position: center;
+  --stationery-rule: #7f8c7046;
+}
+
+:is(.letter-form, .lb-paper, .letter-samples button)[data-stationery] {
+  border: 0;
+  background-image: var(--stationery-detail), linear-gradient(var(--stationery-tint), var(--stationery-tint)),
+    url('./letter-paper-texture.webp');
+  background-position: var(--stationery-detail-position), center, center;
+  background-size: var(--stationery-detail-size), cover, cover;
+  background-repeat: no-repeat;
+}
+
+:is(.letter-form, .lb-paper, .letter-samples button)[data-stationery="airmail"] {
+  border: 4px solid transparent;
+  border-image: var(--stationery-edge) 1;
+}
+
+.letter-desk.night [data-stationery] {
+  --stationery-tint: var(--stationery-night);
+}
+.letter-desk.night [data-stationery="airmail"] {
+  --stationery-edge: repeating-linear-gradient(135deg, #617684aa 0 7px, #d0ae88b8 7px 14px,
+    #986c5eaa 14px 21px, #d0ae88b8 21px 28px);
+}
+:is(.letter-form, .lb-paper)[data-stationery="vintage"] { padding-inline-start: 15%; }
+.lb-paper:is([data-stationery="kraft"], [data-stationery="floral"], [data-stationery="pawball"]) .lb-date { padding-inline-end: 50px; }
+.lb-paper[data-stationery] .letter-text { min-height: calc(100% - 9cqw); }
+
+[data-stationery] :is(.letter-body, .letter-text), .letter-samples button::before {
+  background-image: repeating-linear-gradient(transparent 0 calc(var(--letter-line-height) - 1px),
+    var(--stationery-rule) calc(var(--letter-line-height) - 1px) var(--letter-line-height)),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--letter-line-height) - 1px),
+      var(--stationery-column-rule) calc(var(--letter-line-height) - 1px) var(--letter-line-height));
+}
+
+.letter-form .letter-body {
+  padding-top: var(--letter-line-height);
+  background-origin: content-box;
+  background-clip: content-box;
+  background-position: 0 0;
+  background-size: auto;
+  background-repeat: repeat;
+}
+.letter-form .letter-caret-guide { padding-top: var(--letter-line-height); }
+.letter-form .letter-body::placeholder {
+  color: var(--letter-graphite);
+  opacity: .56;
+  text-shadow: none;
+}
+
+.letter-tools, .letter-samples {
+  position: absolute;
+  display: flex;
+  pointer-events: none;
+}
+.letter-tools {
+  top: calc(var(--letter-visible-top, 0px) + 12px);
+  right: 5%;
+  gap: 4px;
+}
+.letter-samples {
+  bottom: 6%;
+  left: 50%;
+  translate: -50% 0;
+}
+.letter-tools button, .letter-samples button {
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.letter-tools button {
+  width: 47px;
+  height: 47px;
+  border: 0;
+  background: none;
+}
+.letter-tools svg { display: block; width: 100%; height: 100%; }
+.letter-tools button:active svg { scale: .94; }
+.letter-desk.night .letter-tools svg { filter: brightness(.74) sepia(.19); }
+.letter-samples button[data-stationery] {
+  position: relative;
+  width: clamp(32px, 12vw, 45px);
+  height: clamp(44px, 15vw, 60px);
+  rotate: var(--sample-tilt, -5deg);
+  box-shadow: 0 3px 4px #3a261975;
+  transition: translate 160ms ease-out;
+  --stationery-detail-size: 20px 20px;
+  --stationery-detail-position: right top;
+}
+.letter-samples button:nth-child(even) { --sample-tilt: 4deg; }
+.letter-samples button + button { margin-left: -2px; }
+.letter-samples button:is([data-stationery="vintage"], [data-stationery="puppy"], [data-stationery="pawball"]) {
+  --stationery-detail-size: 100% 100%;
+  --stationery-detail-position: center;
+}
+.letter-samples button::before {
+  --letter-line-height: 6px;
+  content: '';
+  position: absolute;
+  inset: 45% 1px 4px;
+}
+.letter-samples button[aria-pressed="true"] { translate: 0 -7px; }
+.letter-editor:has(.letter-body:focus) .letter-samples { visibility: hidden; }
+
+/* ---- (2026-12-13, user) the picker shows only before the first character; a new empty letter brings it back */
+.letter-editor[data-started] .letter-samples { display: none; }
+
+/* [house4] (2026-12-14, user) the exit tab is gone: tapping the desk (or Escape) leaves */
+.letter-editor.sealing :is(.letter-tools, .letter-samples) { visibility: hidden; }
+
+/* ---- (2026-12-13, user) a finished letter: folded in thirds, into an envelope; [house4] a wax seal, then it slides away */
+.seal-layer { position: absolute; inset: 0; z-index: 6; overflow: hidden; cursor: pointer; }
+.seal-carrier { position: absolute; inset: 0; pointer-events: none; }
+.seal-fold { position: absolute; perspective: 1400px; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.seal-panel { position: absolute; left: 0; width: 100%; transform-style: preserve-3d; }
+.seal-panel-0 { transform-origin: 50% 100%; }
+.seal-panel-2 { transform-origin: 50% 0; }
+.seal-face, .seal-back { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+.seal-panel-1 .seal-face { box-shadow: 0 2px 6px #2c180c33; }
+.seal-back {
+  transform: rotateX(180deg);
+  background-image: linear-gradient(var(--stationery-tint), var(--stationery-tint)), url('./letter-paper-texture.webp');
+  background-size: cover;
+  box-shadow: inset 0 0 0 1px #b8996f33;
+}
+.seal-copy {
+  position: absolute !important;
+  left: 0;
+  margin: 0 !important;
+  max-height: none !important;
+  animation: none !important;
+  overflow: hidden !important;
+  visibility: visible !important;
+}
+.seal-copy .letter-body { overflow: hidden; resize: none; }
+.seal-envelope { position: absolute; perspective: 700px; transform-style: preserve-3d; }
+.seal-envelope i { position: absolute; display: block; }
+.seal-env-back {
+  inset: 0;
+  border-radius: 3px;
+  background: #ead8b8 linear-gradient(#f4e6cc, #e3cda8);
+  box-shadow: 0 6px 14px #2c180c4d, 0 1px 2px #2c180c40;
+}
+.seal-env-pocket {   /* [house4] the side and bottom flaps cover the whole back: the letter is fully inside, nothing shows */
+  inset: 0;
+  border-radius: 3px;
+  background: linear-gradient(#f6e9d1, #ecdab9);
+  box-shadow: inset 0 1px 0 #fff8ea;
+}
+.seal-env-pocket::after {   /* the seams of the bottom flap, from the lower corners to the middle */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top left, transparent 49.2%, #b8946a66 50%, transparent 50.8%) left bottom / 50% 52% no-repeat,
+    linear-gradient(to top right, transparent 49.2%, #b8946a66 50%, transparent 50.8%) right bottom / 50% 52% no-repeat;
+}
+.seal-env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  transform-origin: 50% 0;
+  background: linear-gradient(#efdfc2, #e2cca6);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.seal-flap-open { transform: rotateX(180deg); background: linear-gradient(#e0c9a2, #d6bd94); }
+.seal-flap-shut { visibility: hidden; filter: drop-shadow(0 1px 1px #6b4a2e55); }
+.seal-sticker {   /* [house4] the wax seal (stationery.js WAX_SEAL) at the flap's tip */
+  left: 50%;
+  top: 56%;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.seal-sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.letter-desk.night .seal-sticker { filter: brightness(.85); }
+.letter-desk.night .seal-envelope { filter: brightness(.86) sepia(.14); }   /* [house4] the envelope in the night light */

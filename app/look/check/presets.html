@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coat presets</title><link rel="icon" href="data:,">
+<!-- Dev check (2026-12-12): every breed-typical coat (app/look/coat-presets.js) on its breed, two views each.
+     ?tone=0|0.5|1 tones for all roles. window.__render(breed, id, tones, view, size) -> canvas (rendered test images). -->
+<style>html,body{margin:0;background:#efebe5;font-family:system-ui,sans-serif;color:#5f5560} #grid{display:flex;flex-direction:column;gap:6px;padding:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start} .row h3{width:100%;margin:6px 0 0;font-size:14px} figure{margin:0;background:#fbf8f3;border-radius:8px;padding:4px;text-align:center;font-size:11px}
+figure canvas{display:block;width:240px;height:120px}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head><body><div id="grid"></div>
+<script type="module">
+import { PRESETS } from '../coat-presets.js';
+import { render, dogs } from './render.js';
+const Q = new URLSearchParams(location.search), T = Q.has('tone') ? +Q.get('tone') : 0.5, S = +(Q.get('size') || 240), ONLY = Q.get('breed');
+if (!Q.has('api')) {
+  const grid = document.getElementById('grid');
+  for (const breed of Object.keys(PRESETS).filter((b) => !ONLY || b === ONLY)) {
+    const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<h3>${breed}</h3>`; grid.appendChild(row);
+    for (const p of [{ id: null, ko: '원래 털' }, ...PRESETS[breed]]) {
+      const tones = Object.fromEntries(Object.keys(p.roles || {}).map((r) => [r, T]));
+      const a = await render(breed, p.id, tones, 'front', S, S), b = await render(breed, p.id, tones, 'back', S, S);
+      const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = 2 * S; c.height = S; c.style.width = 2 * S + 'px'; c.style.height = S + 'px';
+      c.getContext('2d').drawImage(a, 0, 0); c.getContext('2d').drawImage(b, S, 0);
+      f.appendChild(c); f.append(`${p.ko}${p.id ? ' · ' + p.id : ''}${!p.id ? ' (2-tone ' + (dogs[breed].coat.twoTone ? 'yes' : 'no') + ')' : ''}`); row.appendChild(f);
+    }
+  }
+}
+window.__ready = true;
+</script></body></html>

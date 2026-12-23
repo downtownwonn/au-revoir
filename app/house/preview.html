@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Au revoir · 집 내부 테스트</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face { font-family: AlbumHand; src: url('./album-hand.woff?v=2') format('woff'); font-display: swap; }
+    @font-face { font-family: AlbumHandFull; src: url('./album-hand-full.woff2') format('woff2'); font-display: swap; }
+    :root {
+      --map-width: min(100vw, calc(100dvh * 9 / 16));
+      --map-height: calc(var(--map-width) * 16 / 9);
+      --map-left: calc((100vw - var(--map-width)) / 2);
+      --map-top: calc((100dvh - var(--map-height)) / 2);
+    }
+    body { margin: 0; overflow: hidden; background: #e6e5d8; }
+    .entry {
+      position: fixed;
+      inset: var(--map-top) auto auto var(--map-left);
+      width: var(--map-width);
+      height: var(--map-height);
+      display: grid;
+      place-items: center;
+      background: #f3e8d6;
+    }
+    .entry button {
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: #cfb799;
+      color: #493828;
+      cursor: pointer;
+      font: 15px system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <main class="entry">
+    <button id="enter" type="button">집에 들어가기</button>
+  </main>
+  <script type="module">
+    import { mountHouse } from './index.js?v=84';
+
+    const query = new URLSearchParams(location.search);
+    const launcher = document.getElementById('enter');
+    const house = mountHouse({
+      launcher,
+      breed: query.get('dog') ?? 'milk',
+      getNight: () => query.get('time') === 'night',
+      localAlbum: true,
+      previewMotion: query.get('room-motion') !== '0',
+      dogHome: () => query.get('dog-home') !== '0',   // (2026-12-13) ?dog-home=0 = the dog is out: the empty cushion
+    });
+    window.__house = house;
+    launcher.addEventListener('click', house.open);
+    house.open();
+  </script>
+</body>
+</html>

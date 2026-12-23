@@ -1,0 +1,70 @@
+{
+ "_comment": "border collie: bicolour coat (black patches are fur: no eye / nose gloss, weak fibre bump); long feathered coat -> v1.0 smoothing strength; heightMeters ASSUMED (~0.53 m to the head top, not confirmed)",
+ "rigArgs": [
+  "--spine-robust",
+  "--belly-measured"
+ ],
+ "smoothing": {
+  "strength": 0.5,
+  "cell": 0.022
+ },
+ "featureByLuminance": false,
+ "fibreBump": 0.15,
+ "heightMeters": 0.53,
+ "furLength": "long",
+ "eyesVerified": {
+  "eyes": [
+   {
+    "side": 1,
+    "centre": [
+     0.075,
+     0.458,
+     0.788
+    ],
+    "r": 0.026
+   },
+   {
+    "side": -1,
+    "centre": [
+     -0.075,
+     0.456,
+     0.787
+    ],
+    "r": 0.026
+   }
+  ],
+  "note": "texture probe (probe-eyes.mjs: brown iris clusters, symmetric); v4 found no contrast (black / white face)"
+ },
+ "bodyPreset": "borderCollie",
+ "headRange": {
+  "tilt": 0.21,
+  "yaw": 0.25
+ },
+ "post": [
+  [
+   "add-mouth.mjs",
+   "--hinge",
+   "0.33,0.70",
+   "--lip-y",
+   "0.30",
+   "--x-max",
+   "0.11",
+   "--z-min",
+   "0.66",
+   "--tongue-pivot",
+   "0.30,0.76",
+   "--tongue-y-max",
+   "0.37",
+   "--close-angle",
+   "0.52",
+   "--tongue-scale",
+   "0.12"
+  ],
+  [
+   "add-scapula.mjs"
+  ],
+  [
+   "paw-paint.mjs"
+  ]
+ ]
+}

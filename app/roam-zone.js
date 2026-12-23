@@ -1,0 +1,132 @@
+// AU REVOIR - the dog's routes and stopping areas.
+// Each HIDDEN cell samples 15 rays across a standing dog from the 20% map camera in spring.
+// Five or more blocked rays mark a transit-only cell. Tree clearance and solid props are
+// checked independently using the active breed's body. Redo the survey when trees move.
+export const HIDDEN = { x0: -107, z0: -116, step: 2, rows: [
+  '',
+  '',
+  '',
+  '..p...........p',
+  '..p........p..p.p............p....p............................................p............pp',
+  '..p.....p..p..p.p...p.p.p....p.p..p.p.p..p..p..p..p............................p........pp',
+  '..pp.pppp.pp.pppp...p.ppp..p.p.pp.p.p.p..pp.pppp..p............................p',
+  '.ppppppppppp.ppppp..ppppp..ppppppppppppp.pppppppppp............................p',
+  '.ppppppppppppppppp.pppppp.ppppppppppppppppppppppppp............................p',
+  '.ppppppppp.pppppp..ppppp.pppppppppppppppppppppppppp............................p............p',
+  '.ppppppppppppppppp.ppppppppppppppp.pppppppppppppppp.........................................p',
+  '..pppppppppppppppp.pppp.ppp.pppppppppppppppppppppppp...............................p',
+  '...ppppppppppppppp.pppp.pp.ppppppppppppppppppppppppp...............................p.....pp',
+  '...ppppppppppppppp.pp.p.p...pppppp.ppp.ppppppppp.ppp....................................ppp',
+  '...ppppppppppppppp...pp...p..ppppp.pp....p....pp.pppp....................................pp...p',
+  '..pppppppppppppppp.......p.pppppppppp.......p..ppppp',
+  '..ppppppppppppppp..p.....p..ppppppp.p..pp...p..pppp...................................p',
+  '..ppppppppppppppppppp...ppp.ppppppppppp....pp.ppppp',
+  '.pppppppppppppppppppp....pp.p.ppppppppp....pp.ppppppp',
+  '.ppppppppppppppp.pppp....ppppppppppppp.....pp.pppppppp',
+  '..ppppppppppp....pppp.......pppppppppp.....pp.pppppppp',
+  '..p.ppppppppp...ppppp.........pppppp.......pp.pppppppp',
+  '..p.ppppppppp..pppppp..........pppppp..pp..ppppppppppp.p',
+  '.pp.ppppppppp..pppp...........ppppppppp....ppppppppppppp',
+  '.pp.ppppppppp..pppppp..........p...ppp.....ppp.pppp..ppp',
+  '.pp.ppp..pppp..pppppp.........p.....pp.p...ppp.ppp..ppppp',
+  '.pp.pppp.ppp.p...pppp.........p......p......p...ppp....p...........p',
+  '....pppppppppp...p.ppp.......pp...............p.ppp...pp.............pp',
+  '..p.ppppppppppp.pppppp.......pp........p....ppp.......pp',
+  '..p.p.ppppppppp..p.ppp.......p.........p.....pppp....ppp',
+  '..p.p.ppppppppp..p..pp.......p.........p....pppppppp.pppp',
+  '.pppp.pppppppp..pp.................p..p.p...pppppppppp.p',
+  '..pppppppppppp...p..p........p...ppp.pp.p...ppp...p.pp',
+  '..pppppppppppp......p........p...pppppp.....ppp.....pp',
+  '..pppppppppp...............ppp.pppppp.p....pp....p.pp',
+  '..ppppppppppp..............pppppppppp......pp.ppppp.pp',
+  '..ppppppppppp..............ppppppp.pp......p..pp.ppppp',
+  '..ppppppppppp..............ppppppp.pp.........p...pp',
+  '..pppp.ppppppp.............ppppppp.ppp',
+  '..pppppppppppp.............ppppppp.ppp......p',
+  '..pppppppppp.p.............ppppppppppp..p..pp....p.p',
+  '.ppppppppppppp............pppppppppppp..p.ppp....p.p',
+  '.ppppppppppppp...........ppppppppppppppppppp.........p',
+  '.pppppppppppppp..p...ppppppp.pppppppppppp...............pp...p',
+  '.ppppppppppppp..pp...ppppppp..ppp.pppp..p.....p.....pp..p....p',
+  '.pppppppppppp...pp...pppppppppppp...pp........p....pp...p....p',
+  '.pppp..ppppppp..pp...pppppppppppp.............p.....p........pp......................p',
+  '..ppp..pp...pp..pp...ppppppp.pp...............p..p............p...p..p.........p.....p',
+  '..ppp..pp...pp..pp....p.ppp..............p....pp.p.........p.....pp..............p.....p',
+  '...pp.......p.p..........p..............p.......ppppp.p........p.p.pp........pp..p',
+  '............ppp..........p.............p.pp.p.p.ppppp.p........pp.............p........p........p',
+  '.............p...........p....................p.ppppp.p.......................p......p.p........pp.p',
+  '.............p...........p....................p.ppppp........................pp..........p.....ppppp',
+  '.............p..................................ppppp..................................p.......ppp.p',
+  '...........................................p....pppp...........................................p...p',
+  '...........................................p.p..................p..............................p.pp.p',
+  '...........................................p.....................................p.............p',
+  '..................................................................................p............p',
+  '...............................................................................................p',
+  '..............................................................p........................p',
+  '.............................................p.p....................................................p',
+  '..............................................................p....................................p',
+  '.................................p............pp............p.p..............p',
+  '............................................ppp.............ppppp............p.................p....p',
+  '............................................pp...............pp.p..................................p',
+  '...........p....................p............p................pp..............................p',
+  '...........p....................p..p..........................p',
+  '............................................................................................p',
+  '.........................p',
+  '.................pp......p........pp',
+  '.................pp......p........pp..................................................p',
+  '.............................................pp..p....................................p',
+  '..................................................p....................p',
+  '.......................................................................p.........................p',
+  '.......................................................................p.........................pp',
+  '.......................................................................p.......p...p.............pp',
+  '...............................................................................p.................pp',
+  '.................................................................................................pp',
+  '.................................................................................................pp',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+  '',
+] };
+
+export function createRoamZone({ lines = [], spots = [], inBox = () => false, pass = () => false, open = () => false, clear = () => true, stopClear = () => true, near = 7, cell = 1, bounds = { x0: -108, x1: 108, z0: -117, z1: 86 } }) {
+  const off = new URLSearchParams(location.search).get('roam') === '0';
+  const H = HIDDEN, mark = (x, z) => H.rows[Math.round((z - H.z0) / H.step)]?.[Math.round((x - H.x0) / H.step)] ?? '.';
+  // near a walk or a place: a 1-unit grid stamped round every walk point and every place
+  const nx = Math.ceil((bounds.x1 - bounds.x0) / cell), nz = Math.ceil((bounds.z1 - bounds.z0) / cell), G = new Uint8Array(nx * nz);
+  const stamp = (x, z, r) => { const i0 = Math.floor((x - r - bounds.x0) / cell), i1 = Math.ceil((x + r - bounds.x0) / cell), j0 = Math.floor((z - r - bounds.z0) / cell), j1 = Math.ceil((z + r - bounds.z0) / cell);
+    for (let j = Math.max(0, j0); j <= Math.min(nz - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(nx - 1, i1); i++) {
+      const cx = bounds.x0 + (i + 0.5) * cell, cz = bounds.z0 + (j + 0.5) * cell; if ((cx - x) ** 2 + (cz - z) ** 2 <= r * r) G[j * nx + i] = 1; } };
+  for (const l of lines) for (let k = 0; k < l.length; k++) { const [x, z] = l[k], n = l[k + 1]; stamp(x, z, near);
+    if (n) { const d = Math.hypot(n[0] - x, n[1] - z), m = Math.floor(d / 1.5); for (let s = 1; s < m; s++) stamp(x + (n[0] - x) * s / m, z + (n[1] - z) * s / m, near); } }
+  for (const [x, z, r = 12] of spots) stamp(x, z, r);
+  const nearby = (x, z) => { const i = Math.floor((x - bounds.x0) / cell), j = Math.floor((z - bounds.z0) / cell); return i >= 0 && j >= 0 && i < nx && j < nz && G[j * nx + i] === 1; };
+  const R = {
+    hidden: mark,
+    ok: (x, z) => clear(x, z) && stopClear(x, z) && (off || ((inBox(x, z) || nearby(x, z) || open(x, z)) && mark(x, z) === '.' && !pass(x, z))),
+    route: (x, z) => clear(x, z) && (off || ((inBox(x, z) || nearby(x, z) || open(x, z) || pass(x, z)) && mark(x, z) !== 'x')),
+    open,
+    pass,
+    nearest(x, z, max = 30) { if (R.ok(x, z)) return [x, z]; for (let r = 1; r <= max; r++) { let best = null, bd = Infinity;
+      for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2, px = x + Math.sin(t) * r, pz = z + Math.cos(t) * r; if (R.ok(px, pz)) { const d = Math.hypot(px - x, pz - z); if (d < bd) { bd = d; best = [px, pz]; } } }
+      if (best) return best; } return null; },
+  };
+  return R;
+}

@@ -1,0 +1,453 @@
+/* Au revoir onboarding, skin "paper" (?ui=paper, default; 2026-12-11): a small top-bound notebook lying on the house's
+   letter desk. Real paper (the letter's own texture, tinted cream), graphite handwriting, lines to write on, breed stamps,
+   photos taped on the page, the period as ribbon bookmarks. Pages flip up over the binding. */
+.ob-paper { --ink: #4b4540; --ink-soft: #7b7066; --paper: #f7eedc; --pencil: #8a8076;
+  background: #b9773f url('../house/letter-desk-day.jpg') center / cover no-repeat; }
+.ob-paper .ob-stage { padding-top: max(22px, env(safe-area-inset-top)); padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.ob-paper .ob-book { perspective: 1400px; padding: 0 2px 6px; }
+
+/* the notebook: a stack of two sheets under the page, spiral holes along the top */
+.ob-paper .ob-book::before, .ob-paper .ob-book::after { content: ''; position: absolute; left: 7px; right: 5px; top: 10px; bottom: 66px; border-radius: 3px 3px 6px 6px;
+  background: #efe5d1; box-shadow: 0 1px 2px #5a3a1a33; transform: rotate(.8deg); z-index: 0; }
+.ob-paper .ob-book::after { left: 3px; right: 9px; top: 6px; transform: rotate(-.6deg); background: #f2e9d6; }
+.ob-paper .ob-page { position: relative; z-index: 2; box-sizing: border-box; min-height: min(620px, calc(100dvh - 140px));
+  padding: 46px 24px 22px; border-radius: 2px 2px 5px 5px; color: var(--ink);
+  background: linear-gradient(#fbf3e3d9, #fbf3e3d9), url('../house/letter-paper-texture.webp') center / cover;
+  box-shadow: 0 1px 1px #5a3a1a18, 0 4px 12px #3b200a1f; transform-origin: 50% 0; backface-visibility: hidden;
+  display: flex; flex-direction: column; gap: 14px; }
+.ob-paper .ob-page::before { content: ''; position: absolute; left: 18px; right: 18px; top: 12px; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 7px 7px, #6b4a2c 0 4px, #0000 4.6px) 0 0 / 22px 14px repeat-x; opacity: .55; }
+.ob-paper .ob-page::after { content: ''; position: absolute; left: 18px; right: 18px; top: 3px; height: 20px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #0000 0 3px, #9aa0a6 3px 6px, #0000 6px 22px); border-radius: 6px; opacity: .75; }   /* the wire */
+.ob-paper .ob-page.turn-out { animation: pp-out .52s cubic-bezier(.55, .05, .7, .35) forwards; }
+.ob-paper .ob-page.turn-back { animation: pp-fade .45s ease forwards; }
+.ob-paper .ob-page.turn-in { animation: pp-in .5s ease both; }
+.ob-paper .ob-page.turn-in-back { animation: pp-back .55s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes pp-out { to { transform: rotateX(108deg); opacity: .0; } }
+@keyframes pp-fade { to { opacity: 0; } }
+@keyframes pp-in { from { opacity: .4; } }
+@keyframes pp-back { from { transform: rotateX(100deg); opacity: 0; } }
+
+/* words in pencil */
+.ob-paper .ob-kicker { font: italic 18px Georgia, serif; color: var(--ink-soft); letter-spacing: .02em; }
+.ob-paper .ob-title { font-size: 30px; color: #3f3934; line-height: 1.25; letter-spacing: -.01em; }
+.ob-paper .ob-note, .ob-paper .ob-status, .ob-paper .look-intro, .ob-paper .reference-status { font-size: 18px; line-height: 1.45; color: var(--ink-soft); }
+.ob-paper .ob-status:empty { display: none; }
+
+/* the name: a line to write on */
+.ob-paper .ob-line { display: flex; align-items: flex-end; gap: 10px; margin-top: 18px; }
+.ob-paper .ob-label { font-size: 20px; color: var(--ink-soft); padding-bottom: 8px; }
+.ob-paper .ob-line input { flex: 1; min-width: 0; border: 0; border-bottom: 1.5px solid #8d847acc; background: transparent; outline: none; padding: 4px 4px 6px;
+  font-size: 34px; color: #3e3833; caret-color: #6b5f55; border-radius: 0; }
+.ob-paper .ob-line input:focus { border-bottom-color: #5c524a; }
+.ob-paper [data-step="0"] { background: repeating-linear-gradient(0deg, #0000 0 39px, #a9b8c455 39px 40px) 0 22px / 100% 40px, linear-gradient(#fbf3e3d9, #fbf3e3d9), url('../house/letter-paper-texture.webp') center / cover; }
+
+/* breeds: stamps; the chosen one gets a pencil circle */
+.ob-paper .ob-breeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; padding: 4px 2px 0; }
+.ob-paper .ob-breed { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ob-paper .ob-dog { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; padding: 3px; background: #fffdf7;
+  border: 4px dotted #f6eddc; box-shadow: 0 1px 3px #5a3a1a40; transition: transform .25s ease; }   /* white stamp, paper-coloured dots = the perforation */
+.ob-paper .ob-breed:nth-child(odd) .ob-dog { transform: rotate(-2deg); }
+.ob-paper .ob-breed:nth-child(even) .ob-dog { transform: rotate(1.6deg); }
+.ob-paper .ob-dog img { display: block; width: 100%; height: 100%; object-fit: contain; background: linear-gradient(#e7efe2, #f3ead8); border: 1px solid #d9ccb8; box-sizing: border-box; }
+.ob-paper .ob-breed-name { font-size: 18px; white-space: nowrap; }
+.ob-paper .ob-breed::after { content: ''; position: absolute; left: -6px; right: -6px; top: -6px; bottom: 22px; border: 2.2px solid #5d544c; border-radius: 48% 52% 46% 54% / 55% 45% 55% 45%;
+  opacity: 0; transform: rotate(-3deg) scale(.92); transition: opacity .2s, transform .3s; pointer-events: none; }
+.ob-paper .ob-breed:has(input:checked)::after { opacity: .8; transform: rotate(-3deg) scale(1); }
+.ob-paper .ob-breed:has(input:checked) .ob-dog { transform: rotate(0) scale(1.03); }
+.ob-paper .ob-breed:has(input:focus-visible) .ob-breed-name { text-decoration: underline; }
+
+/* photos taped to the page */
+.ob-paper .ob-photos { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.ob-paper .ob-thumb { width: 92px; height: 92px; object-fit: cover; padding: 6px 6px 16px; background: #fffdf8; box-shadow: 0 2px 5px #4a2f1a33;
+  transform: rotate(var(--r)); position: relative; }
+.ob-paper .ob-thumbs { gap: 14px 12px; }
+.ob-paper .ob-thumbs:empty { display: none; }
+.ob-paper .ob-addphoto { display: grid; place-items: center; width: min(100%, 230px); height: 118px; border: 2px dashed #9b8f84; border-radius: 6px; color: var(--ink-soft); font-size: 22px; }
+.ob-paper .ob-thumbs:not(:empty) + .ob-addphoto { height: 54px; font-size: 19px; }
+.ob-paper .ob-addphoto::before { content: ''; position: absolute; top: -9px; left: 50%; width: 62px; height: 18px; margin-left: -31px; background: #e8dcc0cc; transform: rotate(-3deg); box-shadow: 0 1px 1px #0001; }
+
+/* the look: the dog on the paper, pencil sliders */
+.ob-paper .look-title { font-size: 29px; line-height: 1.25; }
+.ob-paper .look-preview { height: 200px; margin: 0 -8px; border-radius: 0; background: radial-gradient(ellipse 38% 9% at 50% 86%, #5a3a1a26, #0000 70%); border: 0; }
+.ob-paper .look-hint { color: var(--ink-soft); }
+.ob-paper .look-fix { display: flex; flex-direction: column; gap: 2px; }
+.ob-paper .look-fix label { font-size: 19px; }
+.ob-paper .look-fix input[type=range] { -webkit-appearance: none; appearance: none; height: 38px; background: transparent; }
+.ob-paper .look-fix input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #8a8076; border-radius: 2px; }
+.ob-paper .look-fix input[type=range]::-moz-range-track { height: 2px; background: #8a8076; }
+.ob-paper .look-fix input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: #fffdf7; border: 2px solid #5d544c; box-shadow: 0 1px 2px #0003; }
+.ob-paper .look-fix input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fffdf7; border: 2px solid #5d544c; }
+.ob-paper .look-fix input[type=color] { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: 0 0 0 2px #fffdf7, 0 0 0 3.5px #5d544c99; cursor: pointer; }
+.ob-paper .look-fix input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.ob-paper .look-fix input[type=color]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.ob-paper .look-fix .look-check { justify-content: flex-start; gap: 10px; padding: 0 4px; }
+.ob-paper .look-fix input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border: 2px solid #5d544c; border-radius: 3px 5px 3px 6px; display: grid; place-items: center; }
+.ob-paper .look-fix input[type=checkbox]:checked::after { content: '✓'; font-size: 22px; line-height: 1; color: #3e3833; transform: translate(1px, -2px); }
+.ob-paper .clear-coat { border: 0; background: none; font-size: 18px; color: var(--ink-soft); text-decoration: underline dotted; padding: 6px; }
+
+/* the period: ribbon bookmarks of three lengths */
+.ob-paper .ob-months { display: flex; flex-direction: column; gap: 12px; margin: 6px -24px 0 -24px; }
+.ob-paper .ob-month { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px 0 24px; box-sizing: border-box; color: #fffdf6;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 50%, 100% 100%, 0 100%); box-shadow: inset 0 -3px 0 #0001; transition: width .35s cubic-bezier(.3, 1.3, .5, 1), filter .2s; filter: saturate(.55) brightness(1.06); }
+.ob-paper .ob-month:nth-child(1) { width: 58%; background: linear-gradient(#cf9aa3, #c38c96); }
+.ob-paper .ob-month:nth-child(2) { width: 76%; background: linear-gradient(#9fb595, #91a888); }
+.ob-paper .ob-month:nth-child(3) { width: 94%; background: linear-gradient(#a99bc2, #9a8bb6); }
+.ob-paper .ob-month b { font-weight: 400; font-size: 25px; }
+.ob-paper .ob-month span { font-size: 18px; opacity: .92; }
+.ob-paper .ob-month:has(input:checked) { filter: none; }
+.ob-paper .ob-month:has(input:checked)::after { content: ''; position: absolute; right: 30px; width: 16px; height: 16px; border-radius: 50%; background: #fffdf6; box-shadow: 0 1px 2px #0003; }
+
+/* the bottom of the page: a pencil "앞 장", the page number, a paper tab "다음 장" */
+.ob-paper .ob-nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 4px 0; }
+.ob-paper .ob-back { border: 0; background: none; color: #fff7ea; font-size: 20px; padding: 10px 6px; text-shadow: 0 1px 3px #3b200a88; }
+.ob-paper .ob-back::before { content: '← '; }
+.ob-paper .ob-back[hidden] { display: block; visibility: hidden; }
+.ob-paper .ob-count { color: #fff3e0; font-size: 18px; text-shadow: 0 1px 3px #3b200a88; }
+.ob-paper .ob-next { min-height: 50px; padding: 8px 22px 8px 18px; border: 0; color: var(--ink); font-size: 22px;
+  background: var(--paper) url('../house/letter-paper-texture.webp') center / 300px; background-blend-mode: multiply;
+  clip-path: polygon(0 4%, 100% 0, 97% 52%, 100% 100%, 2% 96%); box-shadow: 0 1px 3px #3b200a2e; transform: rotate(-1.5deg); }
+.ob-paper .ob-next::after { content: ' →'; }
+.ob-paper .ob-error { color: #fff3e6; text-shadow: 0 1px 3px #4a1a0a; font-size: 18px; }
+.ob-paper .ob-loading { color: #fff7ea; text-shadow: 0 1px 4px #3b200a99; }
+
+/* small phones (2026-12-12): tighter spacing and words so every step fits one screen */
+@media (max-height: 760px) {
+  .ob-paper .ob-page { padding: 38px 20px 14px; gap: 10px; }
+  .ob-paper .ob-title, .ob-paper .look-title { font-size: 26px; }
+  .ob-paper .ob-note, .ob-paper .ob-status, .ob-paper .look-intro, .ob-paper .reference-status { font-size: 16px; line-height: 1.35; }
+  .ob-paper .ob-addphoto { height: 92px; }
+  .ob-paper .ob-thumbs:not(:empty) + .ob-addphoto { height: 46px; }
+  .ob-paper .look-fix { gap: 0; }
+  .ob-paper .ob-month { height: 50px; }
+}
+@media (max-height: 680px) {
+  .ob-paper .ob-stage { padding-top: max(16px, env(safe-area-inset-top)); }
+  .ob-paper .ob-page { padding-top: 34px; gap: 8px; }
+  .ob-paper .ob-title, .ob-paper .look-title { font-size: 24px; }
+  .ob-paper .ob-note, .ob-paper .ob-status, .ob-paper .reference-status { font-size: 15px; }
+  .ob-paper .look-intro { display: none; }   /* the status line under it says what was read */
+  .ob-paper .ob-nav { margin-top: 8px; }
+  .ob-paper .ob-next { min-height: 46px; font-size: 20px; }
+  .ob-paper .ob-book::before, .ob-paper .ob-book::after { bottom: 56px; }
+  .ob-paper .ob-breed-name { font-size: 16px; }
+}
+
+/* ---- 2026-12-12 (user): three-page note + personality pages ------------------------------------------------------------ */
+/* shared pencil slider: a thin graphite line, a round paper knob (big enough for a thumb) */
+.ob-paper .ob-period input[type=range], .ob-paper .ob-scale input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; touch-action: pan-y; }
+.ob-paper .ob-period input[type=range]::-webkit-slider-runnable-track, .ob-paper .ob-scale input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #6f655c; border-radius: 2px; }
+.ob-paper .ob-period input[type=range]::-moz-range-track, .ob-paper .ob-scale input[type=range]::-moz-range-track { height: 2px; background: #6f655c; }
+.ob-paper .ob-period input[type=range]::-webkit-slider-thumb, .ob-paper .ob-scale input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -14px; border-radius: 50%;
+  background: #fffdf7; border: 2px solid #4f463f; box-shadow: 0 2px 3px #3b200a33; }
+.ob-paper .ob-period input[type=range]::-moz-range-thumb, .ob-paper .ob-scale input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fffdf7; border: 2px solid #4f463f; }
+
+/* the period: a number line 3–9 months, labels at 3 / 6 / 9, small ticks between, the value written above */
+.ob-paper .ob-period { display: flex; flex-direction: column; align-items: stretch; margin: 10px 4px 0; }
+.ob-paper .ob-months-value { align-self: center; font-size: 46px; line-height: 1.1; color: #3e3833; margin-bottom: 6px; }
+.ob-paper .ob-numline { position: relative; padding: 0 0 44px; }
+.ob-paper .ob-ticks { position: absolute; left: 15px; right: 15px; top: 22px; height: 0; pointer-events: none; }
+.ob-paper .ob-ticks i { position: absolute; left: calc(var(--p) * 100%); top: -6px; width: 2px; height: 12px; margin-left: -1px; background: #6f655c; border-radius: 1px; }
+.ob-paper .ob-ticks i.big { top: -10px; height: 20px; }
+.ob-paper .ob-ticks b { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); font-weight: 400; font-size: 18px; white-space: nowrap; text-align: center; line-height: 1.15; color: var(--ink-soft); }
+.ob-paper .ob-period-ends { display: flex; justify-content: space-between; font-size: 15px; color: var(--ink-soft); opacity: .8; }
+
+/* personality: four two-ended scales */
+.ob-paper .ob-scale { display: grid; grid-template-columns: 1fr 1fr; align-items: center; column-gap: 8px; }
+.ob-paper .ob-scale-name { grid-column: 1 / -1; font-size: 19px; color: #3f3934; }
+.ob-paper .ob-scale input { grid-column: 1 / -1; }
+.ob-paper .ob-scale-end { font-size: 15px; color: var(--ink-soft); margin-top: -8px; }
+.ob-paper .ob-scale-end.hi { text-align: right; }
+
+/* habits: little paper stickers to tap; a chosen one gets a pencil tick and a warmer paper */
+.ob-paper .ob-stickers { display: flex; flex-wrap: wrap; gap: 9px 8px; justify-content: center; }
+.ob-paper .ob-sticker { position: relative; cursor: pointer; transform: rotate(var(--r)); }
+.ob-paper .ob-sticker input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ob-paper .ob-sticker span { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 12px; box-sizing: border-box; font-size: 17px; color: #4b4540;
+  background: #fffdf7; border: 1px solid #dccfbb; border-radius: 3px; box-shadow: 0 1px 2px #5a3a1a26; transition: background .2s, transform .2s; }
+.ob-paper .ob-sticker input:checked + span { background: #fbe6c8; border-color: #c9a77c; transform: scale(1.04); }
+.ob-paper .ob-sticker input:checked + span::before { content: '✓'; margin-right: 5px; font-size: 18px; }
+.ob-paper .ob-sticker input:focus-visible + span { outline: 2px dashed #8a7a6a; outline-offset: 2px; }
+
+/* likes: one compact row per question, the choice circled in pencil */
+.ob-paper .ob-choices { display: flex; flex-direction: column; gap: 3px; }
+.ob-paper .ob-choice { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 4px; border-bottom: 1px dashed #d8ccbc; padding-bottom: 2px; }
+.ob-paper .ob-choice-name { font-size: 15px; color: var(--ink-soft); line-height: 1.15; }
+.ob-paper .ob-choice-opts { display: flex; flex-wrap: wrap; gap: 0 2px; }
+.ob-paper .ob-choice-opts label { position: relative; cursor: pointer; }
+.ob-paper .ob-choice-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ob-paper .ob-choice-opts span { display: inline-flex; align-items: center; min-height: 30px; padding: 0 4px; font-size: 16px; color: #4b4540; border: 1.8px solid transparent; border-radius: 48% 52% 50% 50% / 55% 45% 55% 45%; }
+.ob-paper .ob-choice-opts input:checked + span { border-color: #5d544c; }
+.ob-paper .ob-choice-opts input:focus-visible + span { text-decoration: underline; }
+.ob-paper .ob-memo { margin-top: 6px; }
+.ob-paper .ob-memo .ob-label { font-size: 16px; padding-bottom: 6px; white-space: nowrap; }
+.ob-paper .ob-memo input { font-size: 22px; }
+@media (max-height: 760px) {
+  .ob-paper .ob-months-value { font-size: 40px; }
+  .ob-paper .ob-sticker span { font-size: 16px; padding: 3px 10px; }
+  .ob-paper .ob-likes { gap: 6px; }
+}
+@media (max-height: 680px) {
+  .ob-paper .ob-scale input[type=range], .ob-paper .ob-period input[type=range] { height: 40px; }
+  .ob-paper .ob-choice-opts span { font-size: 15px; }
+  .ob-paper .ob-choice { grid-template-columns: 58px 1fr; padding-bottom: 0; }
+  .ob-paper .ob-choices { gap: 0; }
+  .ob-paper .ob-likes .ob-title { font-size: 22px; }
+  .ob-paper .ob-sticker span { min-height: 36px; font-size: 15px; }
+  .ob-paper .ob-stickers { gap: 7px 6px; }
+}
+
+/* ---- [opening2] 2026-12-13 (user: "글씨가 폰에서 너무 작다"): readable on a phone ---------------------------------------------
+   The handwriting's Hangul glyphs are only ~0.55 em tall (a system font's are ~0.93 em), so every size here is about 1.6x
+   what a system font would need: body ~24px (reads like ~15–17px print), labels >= 20px, touch rows >= 44px. One screen
+   per page at 360 x 640 / 390 x 844 / 406 x 720: spacing and previews shrink, the words don't. */
+.ob-paper .ob-kicker { font-size: 20px; }
+.ob-paper .ob-title { font-size: 34px; line-height: 1.2; }
+.ob-paper .ob-note, .ob-paper .ob-status { font-size: 25px; line-height: 1.3; }
+.ob-paper .ob-label { font-size: 26px; }
+.ob-paper .ob-line input { font-size: 40px; min-height: 52px; }
+.ob-paper .ob-addphoto { font-size: 27px; min-height: 52px; }
+.ob-paper .ob-thumbs:not(:empty) + .ob-addphoto { font-size: 25px; }
+.ob-paper .ob-scale-name { font-size: 26px; line-height: 1.15; }
+.ob-paper .ob-scale-end { font-size: 22px; margin-top: -10px; line-height: 1.1; }
+.ob-paper .ob-scale input[type=range], .ob-paper .ob-period input[type=range] { height: 44px; }
+.ob-paper .ob-stickers { gap: 8px 6px; }
+.ob-paper .ob-sticker span { font-size: 23px; min-height: 44px; padding: 2px 11px; }
+.ob-paper .ob-sticker input:checked + span::before { font-size: 20px; }
+.ob-paper .ob-choices { gap: 4px; }
+.ob-paper .ob-choice { grid-template-columns: 1fr; gap: 0; padding-bottom: 2px; }
+.ob-paper .ob-choice-name { font-size: 22px; line-height: 1.1; }
+.ob-paper .ob-choice-opts { gap: 0 4px; }
+.ob-paper .ob-choice-opts label { min-height: 44px; min-width: 44px; }
+.ob-paper .ob-choice-opts span { font-size: 25px; min-height: 40px; padding: 0 7px; }
+.ob-paper .ob-memo { flex-direction: column; align-items: stretch; gap: 0; }
+.ob-paper .ob-memo .ob-label { font-size: 22px; padding-bottom: 0; }
+.ob-paper .ob-memo input { font-size: 28px; }
+.ob-paper .ob-months-value { font-size: 54px; }
+.ob-paper .ob-ticks b { font-size: 25px; }
+.ob-paper .ob-back { font-size: 24px; min-height: 44px; }
+.ob-paper .ob-count { font-size: 21px; }
+.ob-paper .ob-next { font-size: 26px; min-height: 50px; }
+.ob-paper .ob-error { font-size: 22px; }
+.ob .ob-loading { font-size: 28px; }
+@media (max-height: 760px) {
+  .ob-paper .ob-page { padding: 36px 20px 12px; gap: 10px; }
+  .ob-paper .ob-title { font-size: 32px; }
+  .ob-paper .ob-note, .ob-paper .ob-status { font-size: 24px; line-height: 1.25; }
+  .ob-paper .ob-months-value { font-size: 48px; }
+  .ob-paper .ob-sticker span { font-size: 22px; }
+}
+@media (max-height: 680px) {
+  .ob-paper .ob-page { padding: 32px 16px 10px; gap: 6px; }
+  .ob-paper .ob-title { font-size: 30px; }
+  .ob-paper .ob-likes .ob-title { font-size: 30px; }
+  .ob-paper .ob-note, .ob-paper .ob-status { font-size: 23px; line-height: 1.22; }
+  .ob-paper .ob-sticker span { font-size: 21px; padding: 2px 9px; }
+  .ob-paper .ob-stickers { gap: 6px 4px; }
+  .ob-paper .ob-choice-opts span { font-size: 24px; }
+  .ob-paper .ob-choice-opts label { min-height: 44px; }
+  .ob-paper .ob-choices { gap: 0; }
+  .ob-paper .ob-next { font-size: 24px; min-height: 48px; }
+  .ob-paper .ob-back { font-size: 22px; }
+}
+
+/* ---- [ob3] 2026-12-13 (user): photo pile, scale ticks, heading vs end words, the memo ----------------------------------- */
+.ob-paper .ob-thumb { position: absolute; transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0)); padding: 5px 5px 13px; }
+.ob-paper .ob-more { color: #4b4540; font-size: 28px; }
+.ob-paper .ob-photos { gap: 12px; }
+/* the scale: the category is the heading (bigger, darker); the two ends are small and light under the line */
+.ob-paper .ob-traits { gap: 12px; }
+.ob-paper .ob-scale { row-gap: 0; }
+.ob-paper .ob-scale-name { font-size: 30px; color: #2f2a26; line-height: 1.1; letter-spacing: -.01em; }
+.ob-paper .ob-scale-end { font-size: 18px; color: #9a8f85; margin-top: -8px; }
+.ob-paper .ob-scale-line { position: relative; grid-column: 1 / -1; display: block; }
+.ob-paper .ob-scale-ticks { position: absolute; left: 15px; right: 15px; top: 50%; height: 0; pointer-events: none; }
+.ob-paper .ob-scale-ticks i { position: absolute; left: calc(var(--p) * 100%); top: -5px; width: 1.6px; height: 10px; margin-left: -.8px; background: #7d736a; border-radius: 1px; opacity: .75; }
+.ob-paper .ob-scale-ticks i.big { top: -8px; height: 16px; opacity: .9; }
+/* places + play: one page, the options wrap */
+.ob-paper .ob-likes-a .ob-choices { gap: 10px; }
+.ob-paper .ob-likes-a .ob-choice-opts span { font-size: 23px; padding: 0 6px; }
+/* the memo: a few ruled lines to write on */
+.ob-paper .ob-likes-memo .ob-memo { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.ob-paper .ob-likes-memo .ob-label { font-size: 22px; color: var(--ink-soft); padding: 0; }
+.ob-paper .ob-memo textarea { box-sizing: border-box; width: 100%; resize: none; border: 0; outline: none; padding: 2px 4px; font: inherit; font-size: 27px; line-height: 40px; color: #3e3833;
+  background: repeating-linear-gradient(#0000 0 39px, #8d847a99 39px 40.5px); caret-color: #6b5f55; height: 122px; word-break: keep-all; overflow-wrap: break-word; }
+.ob-paper .ob-memo textarea::placeholder { color: #b3a89c; }
+@media (max-height: 680px) {
+  .ob-paper .ob-scale-name { font-size: 27px; }
+  .ob-paper .ob-scale-end { font-size: 17px; }
+  .ob-paper .ob-traits { gap: 6px; }
+  .ob-paper .ob-likes-a .ob-choice-opts span { font-size: 21px; }
+  .ob-paper .ob-memo textarea { height: 82px; font-size: 25px; }
+}
+
+/* ---- [ob4] 2026-12-14 (user): boxes that fit the bigger words, a real spiral, the pen never covered, prettier scales,
+   places / play as drawn tiles (any number) ------------------------------------------------------------------------------ */
+/* the desk: shown from its left edge at 122 % width, so the pen (at 86–96 % of the photo's width) is always outside the
+   view and the notebook never lies on it (every phone size and the desktop frame: the photo stays taller than the view
+   up to a 2.7 : 1 screen) */
+.ob-paper { background: #b9773f url('../house/letter-desk-day.jpg') 0 0 / 122% auto no-repeat; }
+.ob-paper .ob-stage { padding-top: max(30px, env(safe-area-inset-top) + 12px); }
+
+/* the spiral: metal coils through punched holes (onboard/spiral.svg, one coil per 24 px, spaced evenly) */
+.ob-paper .ob-page::before { display: none; }
+.ob-paper .ob-page::after { left: 14px; right: 14px; top: -16px; height: 40px; border-radius: 0; opacity: 1;
+  background: url('spiral.svg') 0 0 / 24px 40px space no-repeat; filter: drop-shadow(0 1px .5px #3b200a22); }
+/* the owner's own binding (app/onboard/notebook.png, found by welcome.js): a transparent PNG strip about 1200 x 160 px
+   (7.5 : 1), the coils and punched holes seen straight from above, unrotated, the page's top edge at 40 % of its height;
+   it is stretched over the page's whole width */
+.ob-paper.ob-has-notebook .ob-page::after { left: 6px; right: 6px; top: 0; height: auto; aspect-ratio: 7.5; transform: translateY(-40%);
+  background: url('notebook.png') 0 0 / 100% 100% no-repeat; filter: none; }
+
+/* the page: more room round the bigger words */
+.ob-paper .ob-page { padding: 50px 24px 20px; gap: 16px; }
+.ob-paper .ob-title { line-height: 1.22; }
+.ob-paper .ob-nav { margin: 12px 2px 0; }
+.ob-paper .ob-next { min-height: 56px; padding: 10px 28px 10px 24px; line-height: 1.1; font-size: 26px; }
+.ob-paper .ob-back { min-height: 48px; padding: 8px 8px; }
+
+/* photos: a wider drop box, the pile and the "+n" tag in proportion */
+.ob-paper .ob-photos { gap: 18px; margin-top: 4px; }
+.ob-paper .ob-addphoto { width: min(100%, 290px); height: 150px; font-size: 28px; border-width: 2.2px; border-radius: 10px; }
+.ob-paper .ob-thumbs:not(:empty) + .ob-addphoto { width: min(100%, 230px); height: 64px; font-size: 26px; }
+.ob .ob-thumbs { width: min(100%, 290px); height: clamp(120px, 23dvh, 200px); }
+.ob .ob-thumb { width: clamp(90px, 17dvh, 146px) !important; height: clamp(90px, 17dvh, 146px) !important; }
+.ob-paper .ob-more { font-size: 28px; padding: 8px 12px 6px; right: 0; bottom: 0; }
+
+/* habits: roomier stickers */
+.ob-paper .ob-stickers { gap: 10px 8px; }
+.ob-paper .ob-sticker span { min-height: 50px; padding: 4px 14px; font-size: 23px; }
+
+/* the likes rows (water / rain / day / name call, affection): the question as a small heading, the answers spaced */
+.ob-paper .ob-choices { gap: 12px; }
+.ob-paper .ob-choice { padding-bottom: 6px; row-gap: 2px; }
+.ob-paper .ob-choice-name { font-size: 22px; color: #6d625a; }
+.ob-paper .ob-choice-opts { gap: 2px 10px; }
+.ob-paper .ob-choice-opts span { font-size: 25px; min-height: 46px; padding: 0 9px; }
+.ob-paper .ob-likes-memo .ob-memo { margin-top: 10px; }
+
+/* the scales: a soft pencil line, five small dots (the ends and middle a touch bigger), a paper knob ABOVE the dots */
+.ob-paper .ob-scale-line, .ob-paper .ob-numline { isolation: isolate; }
+.ob-paper .ob-scale input[type=range], .ob-paper .ob-period input[type=range] { position: relative; z-index: 2; height: 48px; }
+.ob-paper .ob-scale-ticks, .ob-paper .ob-ticks { z-index: 1; left: 15px; right: 15px; }
+.ob-paper .ob-ticks { top: 24px; }
+.ob-paper .ob-scale input[type=range]::-webkit-slider-runnable-track, .ob-paper .ob-period input[type=range]::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 2px; background: linear-gradient(90deg, #8d827888, #7d7369cc 50%, #8d827888); }
+.ob-paper .ob-scale input[type=range]::-moz-range-track, .ob-paper .ob-period input[type=range]::-moz-range-track { height: 2px; background: #7d7369aa; }
+.ob-paper .ob-scale input[type=range]::-webkit-slider-thumb, .ob-paper .ob-period input[type=range]::-webkit-slider-thumb {
+  width: 30px; height: 30px; margin-top: -14px; border: 1.6px solid #5d544c; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #5d544c 0 2.6px, #0000 3.2px), radial-gradient(circle at 38% 32%, #fffef9, #f3e9d6 70%);
+  box-shadow: 0 2px 4px #3b200a33, 0 0 0 3px #fbf3e3aa; transition: transform .15s; }
+.ob-paper .ob-scale input[type=range]:active::-webkit-slider-thumb, .ob-paper .ob-period input[type=range]:active::-webkit-slider-thumb { transform: scale(1.08); }
+.ob-paper .ob-scale input[type=range]::-moz-range-thumb, .ob-paper .ob-period input[type=range]::-moz-range-thumb {
+  width: 26px; height: 26px; border: 1.6px solid #5d544c; border-radius: 50%; background: radial-gradient(circle, #5d544c 0 2.6px, #fffdf7 3.2px); }
+.ob-paper .ob-scale-ticks i, .ob-paper .ob-ticks i { top: -2.5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #8d8278; opacity: .55; }
+.ob-paper .ob-scale-ticks i.big, .ob-paper .ob-ticks i.big { top: -3.5px; width: 7px; height: 7px; margin-left: -3.5px; opacity: .7; }
+.ob-paper .ob-ticks b { top: 16px; font-size: 24px; }
+.ob-paper .ob-numline { padding-bottom: 48px; }
+.ob-paper .ob-scale-name { margin-top: 2px; }
+.ob-paper .ob-scale-end { margin-top: -6px; }
+
+/* places and play: drawn paper tiles, any number; a chosen one gets warm paper, a pencil ring and a tick */
+.ob-paper .ob-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+.ob-paper .ob-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 8px; cursor: pointer;
+  background: #fffdf7; border: 1px solid #e2d6c4; border-radius: 8px; box-shadow: 0 1px 2px #5a3a1a22; -webkit-tap-highlight-color: transparent;
+  transition: background .2s, border-color .2s, transform .2s; }
+.ob-paper .ob-tile:nth-child(3n + 1) { transform: rotate(-.8deg); }
+.ob-paper .ob-tile:nth-child(3n) { transform: rotate(.7deg); }
+.ob-paper .ob-tile input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ob-paper .ob-ico { display: block; width: 100%; max-width: 84px; height: auto; aspect-ratio: 4 / 3; }
+.ob-paper .ob-tile span { font-size: 21px; line-height: 1.12; text-align: center; color: #4b4540; word-break: keep-all; min-height: 2.24em; display: flex; align-items: center; }
+.ob-paper .ob-tile:has(input:checked) { background: #fbe9cf; border-color: #c9a77c; transform: rotate(0) scale(1.03); }
+.ob-paper .ob-tile:has(input:checked)::after { content: '✓'; position: absolute; right: 6px; top: 2px; font-size: 24px; color: #4b4036; }
+.ob-paper .ob-tile:has(input:checked)::before { content: ''; position: absolute; inset: -4px; border: 2px solid #5d544c; border-radius: 46% 54% 44% 56% / 18% 22% 16% 24%; opacity: .55; pointer-events: none; }
+.ob-paper .ob-tile:has(input:focus-visible) span { text-decoration: underline; }
+
+@media (max-height: 760px) {
+  .ob-paper .ob-page { padding: 44px 20px 14px; gap: 12px; }
+  .ob-paper .ob-addphoto { height: 120px; }
+  .ob-paper .ob-tiles { gap: 9px 8px; }
+  .ob-paper .ob-ico { max-width: 72px; }
+  .ob-paper .ob-sticker span { min-height: 46px; }
+  .ob-paper .ob-choices { gap: 8px; }
+}
+@media (max-height: 680px) {
+  .ob-paper .ob-page { padding: 40px 16px 10px; gap: 8px; }
+  .ob-paper .ob-addphoto { height: 100px; }
+  .ob-paper .ob-thumbs:not(:empty) + .ob-addphoto { height: 54px; }
+  .ob-paper .ob-tile { padding: 4px 3px 5px; }
+  .ob-paper .ob-ico { max-width: 62px; }
+  .ob-paper .ob-tile span { font-size: 19px; min-height: 2.2em; }
+  .ob-paper .ob-sticker span { min-height: 44px; padding: 2px 10px; }
+  .ob-paper .ob-choices { gap: 4px; }
+  .ob-paper .ob-choice-opts span { min-height: 44px; }
+  .ob-paper .ob-next { min-height: 50px; }
+  .ob-paper .ob-scale input[type=range] { height: 42px; }
+}
+/* [ob4] the dots on the line's centre (the input is 48 px tall: 42 px on the smallest screens), more air on tall pages */
+.ob-paper .ob-scale-ticks { top: 24px; }
+.ob-paper .ob-traits { gap: clamp(10px, 2.6dvh, 26px); }
+@media (max-height: 680px) { .ob-paper .ob-scale-ticks { top: 21px; } }
+/* [ob4] a chosen tile: a light pencil outline hugging the card, the tick in the bottom corner (off the drawing) */
+.ob-paper .ob-tile:has(input:checked)::before { inset: -3px; border-width: 1.8px; border-radius: 12px 16px 11px 15px; opacity: .6; transform: rotate(-.6deg); }
+.ob-paper .ob-tile:has(input:checked)::after { top: auto; bottom: 0; right: 5px; font-size: 22px; }
+/* [ob5] (2026-12-14, user) the scale and period knobs at 2/3 of their size (30 -> 20 px), plain paper with no centre dot,
+   still above the dots; the dots line up with the smaller knob's travel (10 px in from each end) */
+.ob-paper .ob-scale input[type=range]::-webkit-slider-thumb, .ob-paper .ob-period input[type=range]::-webkit-slider-thumb {
+  width: 20px; height: 20px; margin-top: -9px; border-width: 1.4px;
+  background: radial-gradient(circle at 38% 32%, #fffef9, #f3e9d6 70%); box-shadow: 0 1px 3px #3b200a33, 0 0 0 2px #fbf3e3aa; }
+.ob-paper .ob-scale input[type=range]::-moz-range-thumb, .ob-paper .ob-period input[type=range]::-moz-range-thumb {
+  width: 17px; height: 17px; border-width: 1.4px; background: radial-gradient(circle at 38% 32%, #fffef9, #f3e9d6 70%); }
+.ob-paper .ob-scale-ticks, .ob-paper .ob-ticks { left: 10px; right: 10px; }
+/* [ob5] (2026-12-14, user: picking a habit made the rows re-wrap) the tick floats on the sticker's corner: no size change */
+.ob-paper .ob-sticker span { position: relative; }
+.ob-paper .ob-sticker input:checked + span { transform: none; }
+.ob-paper .ob-sticker input:checked + span::before { content: '✓'; position: absolute; right: -6px; top: -12px; margin: 0; font-size: 22px; line-height: 1;
+  color: #4b4036; pointer-events: none; }
+/* [ob5] the two welcome pages: a little more air, the logo's waving poodle at the foot of the first */
+.ob-paper .ob-guide { gap: clamp(12px, 2.6dvh, 22px); }
+.ob-paper .ob-guide .ob-title { margin-top: clamp(6px, 3dvh, 30px); }
+.ob-paper .ob-guide .ob-note { font-size: 24px; }
+.ob-paper .ob-guide-dog { display: block; width: min(52%, 190px); height: auto; margin: auto auto 4px; }
+.ob.ob-paper .ob-guide .ob-note { font-size: 24px; line-height: 1.5; word-break: keep-all; }
+.ob.ob-paper .ob-guide .ob-title { word-break: keep-all; }
+/* ---- [ob6] 2026-12-15 (user) ---------------------------------------------------------------------------------------------
+   The vase of flowers stays in view: the desk photo is 122 % of the view's width wide (from [ob4]), so the vase ends at
+   168 / 841 x 1.22 = 24.4 % of the view's width from the top. The notebook (its spiral sticks out 16 px above the page)
+   starts just below it; the screen is a size container, so this works on phones and in the desktop frame alike. */
+.welcome-screen.ob-paper { container-type: inline-size; }
+.ob-paper .ob-stage { padding-top: max(calc(24.4cqw + 20px), env(safe-area-inset-top) + 12px); }
+/* the room the vase takes comes out of the spacing and the pictures, never the words */
+.ob-paper .ob-page { padding-top: 34px; gap: 10px; }
+.ob-paper .ob-tiles { gap: 8px 8px; }
+.ob-paper .ob-ico { max-width: 70px; }
+.ob-paper .ob-traits { gap: clamp(4px, 1.4dvh, 18px); }
+.ob-paper .ob-guide { gap: clamp(8px, 1.8dvh, 18px); }
+.ob-paper .ob-guide .ob-title { margin-top: clamp(0px, 1.4dvh, 16px); }
+@media (max-height: 760px) {
+  .ob-paper .ob-page { padding: 32px 18px 10px; gap: 8px; }
+  .ob-paper .ob-ico { max-width: 58px; }
+  .ob-paper .ob-tiles { gap: 6px 7px; }
+}
+@media (max-height: 680px) {
+  .ob-paper .ob-page { padding: 30px 14px 8px; gap: 6px; }
+  .ob-paper .ob-ico { max-width: 48px; }
+  .ob-paper .ob-tile { padding: 3px 3px 4px; }
+  .ob-paper .ob-traits { gap: 0; }
+  .ob-paper .ob-scale input[type=range] { height: 40px; }
+}
+/* the welcome page's poodle: the owner's own image (splash-dog.png, 2x), never larger than its 248 px */
+.ob-paper .ob-guide-img { width: min(56%, 200px, 248px); flex: 0 1 auto; min-height: 0; object-fit: contain; }
+
+/* places / play tiles: a chosen tile keeps exactly the same box and tilt as the others; the choice is drawn inside it
+   (warm paper, a darker edge, a pencil ring 3 px inside, the tick in the corner): nothing moves or sticks out */
+.ob-paper .ob-tile, .ob-paper .ob-tile:has(input:checked) { transform: none; }
+.ob-paper .ob-tile:nth-child(3n + 1), .ob-paper .ob-tile:nth-child(3n + 1):has(input:checked) { transform: rotate(-.8deg); }
+.ob-paper .ob-tile:nth-child(3n), .ob-paper .ob-tile:nth-child(3n):has(input:checked) { transform: rotate(.7deg); }
+.ob-paper .ob-tile:has(input:checked) { border-color: #b8946a; }
+.ob-paper .ob-tile:has(input:checked)::before { inset: 3px; border: 1.6px solid #5d544c; border-radius: 6px; opacity: .45; transform: none; }
+.ob-paper .ob-tile:has(input:checked)::after { top: auto; bottom: 2px; right: 6px; font-size: 21px; line-height: 1; }
+
+
+/* [lead 2026-12-15] welcome pages: text nearer the middle of the page */
+.ob-paper .ob-guide { padding-left: 9%; padding-right: 4%; }

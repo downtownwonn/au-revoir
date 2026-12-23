@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coat close-ups</title><link rel="icon" href="data:,">
+<!-- Dev check (2026-12-13): eyes / nose / paw pads under every breed-typical coat (app/look/coat-presets.js).
+     Per preset: face front, face side, the soles seen from below, the whole dog. ?breed=jindo  ?ids=own,baekgu  ?tone=0..1  ?coat=0 = only the breed's own coat. -->
+<style>html,body{margin:0;background:#efebe5;font-family:system-ui,sans-serif;color:#5f5560} #grid{display:flex;flex-direction:column;gap:6px;padding:8px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start} .row h3{width:100%;margin:6px 0 0;font-size:14px} figure{margin:0;background:#fbf8f3;border-radius:8px;padding:4px;text-align:center;font-size:11px}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head><body><div id="grid"></div>
+<script type="module">
+import * as THREE from 'three';
+import { PRESETS } from '../coat-presets.js';
+import { render, dogs } from './render.js';
+const Q = new URLSearchParams(location.search), T = Q.has('tone') ? +Q.get('tone') : 0.5, S = +(Q.get('size') || 200), ONLY = Q.get('breed'), IDS = Q.get('ids')?.split(',');
+const grid = document.getElementById('grid');
+for (const breed of Object.keys(PRESETS).filter((b) => !ONLY || b === ONLY)) {
+  await render(breed, null, {}, 'front', 8, 8);
+  const d = dogs[breed], A = d.coat.regions.anchors, W = (v) => d.skinned.localToWorld(v.clone()).toArray();
+  const muz = W(A.muzzle[0]), eyeL = W(A.left_eye_patch[0]), eyeR = W(A.right_eye_patch[0]);
+  const earM = W(A.left_ear[0]).map((v, i) => (v + W(A.right_ear[0])[i]) / 2);
+  const face = eyeL.map((v, i) => (v + eyeR[i] + muz[i]) / 3), dir = muz.map((v, i) => (i === 1 ? 0 : v - earM[i])), len = Math.hypot(...dir) || 1;
+  const fw = dir.map((v) => v / len), r = d.coat.regions.scale;
+  const views = {
+    face: { p: face.map((v, i) => v + fw[i] * 0.55 * r + (i === 1 ? 0.12 * r : 0)), t: face, fov: 30 },
+    side: { p: face.map((v, i) => v + (i === 0 ? fw[2] : i === 2 ? -fw[0] : 0) * 0.6 * r + fw[i] * 0.15 * r), t: face, fov: 30 },
+    soles: { p: [0.25 * r, -0.9 - 0.5 * r, 0.35 * r], t: [0, -0.9, 0], fov: 50 },
+    whole: 'front',
+  };
+  const row = document.createElement('div'); row.className = 'row'; row.innerHTML = `<h3>${breed}</h3>`; grid.appendChild(row);
+  const list = [{ id: null, ko: '원래 털' }, ...(Q.get('coat') === '0' ? [] : PRESETS[breed])].filter((p) => !IDS || IDS.includes(p.id || 'own'));
+  for (const p of list) {
+    const f = document.createElement('figure'), c = document.createElement('canvas'), keys = Object.keys(views);
+    c.width = keys.length * S; c.height = S; const g = c.getContext('2d');
+    for (const [i, k] of keys.entries()) {
+      const floor = k === 'soles'; const fl = window.__floor; if (fl) fl.visible = !floor;
+      g.drawImage(await render(breed, p.id, Object.fromEntries(Object.keys(p.roles || {}).map((r) => [r, T])), views[k], S, S), i * S, 0);
+      if (fl) fl.visible = true;
+    }
+    f.appendChild(c); f.append(`${p.ko}${p.id ? ' · ' + p.id : ''}`); row.appendChild(f);
+  }
+}
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid meet">
+  <!-- [house4] (2026-12-14) a small sitting puppy in the lower right corner, soft line art; a heart and two paw prints -->
+  <defs>
+    <g id="paw" fill="#c99b86">
+      <ellipse cx="0" cy="2.4" rx="3.1" ry="2.6"/>
+      <ellipse cx="-3.5" cy="-1.6" rx="1.2" ry="1.6" transform="rotate(-20 -3.5 -1.6)"/>
+      <ellipse cx="-1.2" cy="-3.4" rx="1.2" ry="1.6" transform="rotate(-6 -1.2 -3.4)"/>
+      <ellipse cx="1.4" cy="-3.4" rx="1.2" ry="1.6" transform="rotate(8 1.4 -3.4)"/>
+      <ellipse cx="3.6" cy="-1.5" rx="1.2" ry="1.6" transform="rotate(22 3.6 -1.5)"/>
+    </g>
+  </defs>
+  <g opacity=".85">
+    <use href="#paw" transform="translate(126 284) rotate(-62) scale(.8)" opacity=".45"/>
+    <use href="#paw" transform="translate(140 278) rotate(-58) scale(.8)" opacity=".6"/>
+    <g transform="translate(160 240)" fill="none" stroke="#8b6650" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 50.5H40" stroke="#b89a84" stroke-dasharray="2.2 2.4" stroke-width=".8"/>
+      <path d="M29.5 45C36 45 39 39.5 36.5 35" />
+      <path d="M12.5 24C8.6 31 8.6 41 10.6 50H29.4C31.4 41 31.4 31 27.5 24" fill="#fbf1e4"/>
+      <path d="M15.8 37V50M24.2 37V50"/>
+      <path d="M12.8 50Q15.8 48 18.6 50M21.4 50Q24.2 48 27.2 50" fill="#fbf1e4"/>
+      <ellipse cx="20" cy="15" rx="10.4" ry="9.4" fill="#fbf1e4"/>
+      <path d="M11.2 10.2C5.8 9.6 4.4 18.6 7.6 23.4 10.2 22.6 11.4 17.6 12.4 13.8" fill="#e8cdb6"/>
+      <path d="M28.8 10.2C34.2 9.6 35.6 18.6 32.4 23.4 29.8 22.6 28.6 17.6 27.6 13.8" fill="#e8cdb6"/>
+      <path d="M18.4 21.2Q20 22.6 21.6 21.2"/>
+    </g>
+    <g transform="translate(160 240)" fill="#6f5242">
+      <circle cx="16.3" cy="14.6" r="1.05"/>
+      <circle cx="23.7" cy="14.6" r="1.05"/>
+      <ellipse cx="20" cy="18.6" rx="1.5" ry="1.1"/>
+    </g>
+    <g transform="translate(160 240)" fill="#eba79c" opacity=".55">
+      <circle cx="13.6" cy="18.6" r="1.7"/>
+      <circle cx="26.4" cy="18.6" r="1.7"/>
+    </g>
+    <path d="M195.5 236.5C193.5 235 190 232.6 190 229.6 190 227.6 191.5 226.4 193 226.4 194.1 226.4 194.9 227.1 195.5 228.1 196.1 227.1 196.9 226.4 198 226.4 199.5 226.4 201 227.6 201 229.6 201 232.6 197.5 235 195.5 236.5Z" fill="#e9a89f" opacity=".7"/>
+  </g>
+</svg>

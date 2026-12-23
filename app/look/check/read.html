@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Read dog check</title><link rel="icon" href="data:,">
+<!-- Dev check (2026-12-12) for app/look/read-dog.js. Pick photos -> breed + coat preset, shown on the model.
+     Scripted: window.__readUrls(urls, opts), window.__readRender([[breed, id, tones, view], ...], opts). -->
+<style>html,body{margin:0;background:#efebe5;font-family:system-ui,sans-serif;color:#5f5560;font-size:13px} #bar{padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#out{padding:0 8px;white-space:pre-wrap} #view canvas{width:360px;height:180px;border-radius:8px}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head><body><div id="bar"><input id="pick" type="file" accept="image/*" multiple><span id="st">모델 준비 중…</span></div><div id="view"></div><div id="out"></div>
+<script type="module">
+import { readDog } from '../read-dog.js';
+import { render } from './render.js';
+const st = document.getElementById('st'), out = document.getElementById('out'), view = document.getElementById('view');
+const t0 = performance.now(); readDog.ready().then((r) => { st.textContent = `준비됨 ${JSON.stringify(r)} ${(performance.now() - t0) | 0} ms`; window.__readyModels = r; });
+async function show(r) {
+  out.textContent = JSON.stringify({ ...r, look: undefined }, null, 1);
+  view.innerHTML = ''; view.appendChild(await render(r.breed, r.pattern, r.tones, 'front', 720, 360));
+}
+document.getElementById('pick').onchange = async (e) => { st.textContent = '읽는 중…'; const t = performance.now(); const r = await readDog([...e.target.files]); st.textContent = `${(performance.now() - t) | 0} ms`; show(r); };
+const load = (u) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = u; });
+window.__readUrls = async (urls, opts = {}) => {
+  const ims = (await Promise.all(urls.map(load))).filter(Boolean), t = performance.now();
+  const r = await readDog(ims, { server: false, ...opts }); r.ms = Math.round(performance.now() - t); r.n = ims.length; delete r.look; return r;
+};
+window.__readRender = async (specs, opts = {}) => {
+  const cs = []; for (const [b, id, tones, v, bg] of specs) cs.push(await render(b, id, tones || {}, v || 'front', 640, 480, bg || null));
+  const t = performance.now(), r = await readDog(cs, { server: false, ...opts }); r.ms = Math.round(performance.now() - t); delete r.look; return r;
+};
+window.__show = show;
+</script></body></html>

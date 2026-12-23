@@ -1,0 +1,6 @@
+SAME milk: frames 30/30, differing 0, worst 0px | mouth src=none lib=none | errors src=[] lib=[] | 
+SAME dachshund: frames 30/30, differing 0, worst 0px | mouth src=none lib=none | errors src=[] lib=[] | 
+DIFF corgi: frames 30/30, differing 2, worst 9px | mouth src=cavity lib=cavity | errors src=[] lib=[] | playBow-side:9px playBow-low:5px
+SAME pom: frames 30/30, differing 0, worst 0px | mouth src=cavity lib=cavity | errors src=[] lib=[] | 
+DIFF jindo: frames 30/30, differing 1, worst 8px | mouth src=region lib=region | errors src=[] lib=[] | sit-side:8px
+SAME border-collie: frames 30/30, differing 0, worst 0px | mouth src=region lib=region | errors src=[] lib=[] | 

@@ -1,0 +1,102 @@
+{
+ "_comment": "jindo breed rig: the tail curls over the rear back (v1.0's back line rose with it and the tail was missed); heightMeters ASSUMED (Jindo ~0.50 m to the head top, not confirmed)",
+ "rigArgs": [
+  "--backline-y",
+  "0.25",
+  "--tail-zmax",
+  "0.40",
+  "--tail-above",
+  "0.035",
+  "--tail-root",
+  "0,0.42,-0.90",
+  "--spine-robust",
+  "--belly-measured",
+  "--hind-joints",
+  "0.14,-0.02,-0.71;0.15,-0.30,-0.56;0.16,-0.52,-0.81",
+  "--fore-joints",
+  "0.15,0.05,0.36;0.16,-0.30,0.24",
+  "--fore-skin",
+  "0.7"
+ ],
+ "heightMeters": 0.55,
+ "furLength": "medium",
+ "eyesVerified": {
+  "eyes": [
+   {
+    "side": 1,
+    "centre": [
+     0.087,
+     0.564,
+     0.735
+    ],
+    "r": 0.03
+   },
+   {
+    "side": -1,
+    "centre": [
+     -0.088,
+     0.562,
+     0.735
+    ],
+    "r": 0.03
+   }
+  ],
+  "note": "side 1 from the v4 detector; side -1 = texture probe (probe-eyes.mjs) / mirror - v4 had too few lid vertices on that side"
+ },
+ "bodyPreset": "jindo",
+ "headRange": {
+  "tilt": 0.16,
+  "yaw": 0.25
+ },
+ "post": [
+  [
+   "tail-cut.mjs",
+   "--zone",
+   "-0.5,-0.2",
+   "--cut-y",
+   "0.25",
+   "--half-x",
+   "0.16"
+  ],
+  [
+   "add-mouth.mjs",
+   "--hinge",
+   "0.40,0.63",
+   "--lip-y",
+   "0.385",
+   "--x-max",
+   "0.13",
+   "--z-min",
+   "0.60",
+   "--tongue-pivot",
+   "0.37,0.70",
+   "--tongue-y-max",
+   "0.44",
+   "--close-angle",
+   "0.42",
+   "--tongue-scale",
+   "0.25"
+  ],
+  [
+   "add-toes.mjs",
+   "--split",
+   "0.55"
+  ],
+  [
+   "add-scapula.mjs",
+   "--top",
+   "-0.05,0.22,-0.13"
+  ],
+  [
+   "paw-paint.mjs",
+   "--height",
+   "0.1"
+  ],
+  [
+   "elbow-weights.mjs"
+  ],
+  [
+   "hind-weights.mjs"
+  ]
+ ]
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>화면 녹화</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f6efe3; color: #3f3127; }
+  main { max-width: 520px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  ol { padding-left: 20px; }
+  button { font: inherit; padding: 12px 18px; margin: 6px 6px 0 0; border-radius: 10px; border: 1px solid #b9a58c; background: #fffaf2; cursor: pointer; }
+  button.rec { background: #c9714f; color: #fff; border-color: #c9714f; }
+  button:disabled { opacity: .45; cursor: default; }
+  #state { margin-top: 14px; font-weight: 600; }
+  #list a { display: block; margin-top: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Au revoir 화면 녹화</h1>
+  <ol>
+    <li>다른 탭에 앱을 열어 두세요.</li>
+    <li><b>녹화 시작</b> → 창에서 <b>Chrome 탭</b> → 앱 탭 선택 → <b>탭 오디오도 공유</b> 켜기 → 공유.</li>
+    <li>앱 탭으로 가서 시연하세요. 끝나면 이 탭으로 와서 <b>녹화 끝</b>.</li>
+    <li>장면마다 따로 녹화해도 돼요. 파일은 다운로드 폴더에 저장돼요.</li>
+  </ol>
+  <button id="start" class="rec">녹화 시작</button>
+  <button id="stop" disabled>녹화 끝</button>
+  <div id="state">대기 중</div>
+  <div id="list"></div>
+</main>
+<script>
+let rec = null, chunks = [], stream = null, n = 0, t0 = 0, tick = null;
+const $ = (id) => document.getElementById(id);
+const pick = () => ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m));
+$('start').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: 30, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: { suppressLocalAudioPlayback: false },
+      preferCurrentTab: false, selfBrowserSurface: 'exclude', surfaceSwitching: 'include', systemAudio: 'include',
+    });
+  } catch (e) { $('state').textContent = '취소됐어요: ' + e.message; return; }
+  chunks = [];
+  rec = new MediaRecorder(stream, { mimeType: pick(), videoBitsPerSecond: 8e6 });
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  rec.onstop = () => {
+    clearInterval(tick);
+    stream.getTracks().forEach((t) => t.stop());
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const name = `aurevoir-scene-${++n}.webm`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.textContent = `저장됨: ${name} (${(blob.size / 1e6).toFixed(1)} MB)`;
+    $('list').appendChild(a); a.click();
+    $('state').textContent = '저장했어요. 다음 장면도 녹화할 수 있어요.';
+    $('start').disabled = false; $('stop').disabled = true;
+  };
+  stream.getVideoTracks()[0].onended = () => rec && rec.state === 'recording' && rec.stop();
+  rec.start(1000); t0 = Date.now();
+  const hasAudio = stream.getAudioTracks().length > 0;
+  tick = setInterval(() => { $('state').textContent = `● 녹화 중 ${Math.round((Date.now() - t0) / 1000)}초` + (hasAudio ? '' : ' (소리 없음: 탭 오디오 공유를 켜세요)'); }, 500);
+  $('start').disabled = true; $('stop').disabled = false;
+};
+$('stop').onclick = () => rec && rec.state === 'recording' && rec.stop();
+</script>
+</body>
+</html>

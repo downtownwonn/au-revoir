@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Au revoir - 공식 반려견 라이브러리</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#ece8e3;font-family:system-ui,sans-serif} canvas{display:block}
+#bar{position:fixed;left:8px;top:8px;display:flex;gap:6px;align-items:center;font-size:12px;color:#5f5560}
+#bar button,#ui button{border:0;border-radius:7px;padding:5px 9px;background:#fffaf4e6;color:#5f5560;cursor:pointer;font-size:12px}
+#ui{position:fixed;left:8px;top:40px;display:none;flex-direction:column;gap:5px;font-size:12px;color:#5f5560;background:#fffaf4d9;padding:7px 8px;border-radius:10px;width:min(330px,46vw);max-height:22vh;overflow:auto}
+#ui .row{display:flex;gap:4px;flex-wrap:wrap} #ui button{background:#ece6df;padding:4px 7px} #ui button.on{background:#c9bfe0}
+#name{background:#fffaf4e6;padding:4px 8px;border-radius:7px} #note{font-size:11px;color:#8a8090}</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head><body><div id="bar"><button id="fold">메뉴</button><span id="name">불러오는 중…</span></div><div id="ui"></div><script type="module" src="./viewer.js"></script></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소리 비교</title>
+<style>
+  :root { --bg: #f6efe3; --ink: #4a3b2f; --soft: #8a7766; --card: #fffaf2; --line: #e4d6c2; --pick: #c9714f; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 4px 0 6px; }
+  p.lead { color: var(--soft); margin: 0 0 18px; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  .row h2 { font-size: 16px; margin: 0 0 4px; }
+  .note { color: var(--soft); font-size: 13px; margin: 0 0 8px; }
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ab div { font-size: 13px; color: var(--soft); }
+  audio { width: 100%; height: 36px; }
+  .pick { display: flex; gap: 14px; margin-top: 8px; font-size: 14px; }
+  .pick label { display: flex; gap: 5px; align-items: center; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 9px; background: #efe1cc; margin-left: 6px; }
+  .good { background: #dcebd2; }
+  #out { margin-top: 20px; padding: 12px; background: var(--card); border: 1px dashed var(--line); border-radius: 10px; white-space: pre-wrap; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>소리 비교</h1>
+  <p class="lead">왼쪽은 지금 앱 소리, 오른쪽은 earshot으로 새로 만든 소리예요. 이어폰으로 들어 보고 고르면, 맨 아래 결과를 그대로 알려 주세요.</p>
+  <div id="list"></div>
+  <div id="out"></div>
+</main>
+<script>
+const ROWS = [
+  ['stream', '시냇물', '지금: 폭포·백색 소음처럼 들림 → 새것: "개울 흐르는 소리"와 강하게 맞음', true],
+  ['lake', '호수 물결', '지금: 폭포처럼 들림 → 새것: 물결 소리와 맞음', true],
+  ['sea', '바다 파도', '둘 다 파도로 들림, 새것이 더 녹음 같음', true],
+  ['rain', '빗소리', '지금: 청소기·폭포 같다는 평 → 새것: 빗소리와 강하게 맞음', true],
+  ['wind', '바람', '새것: 나뭇잎 바스락거리는 바람', true],
+  ['birds', '새소리', '지금: 전자 신시사이저 같다는 평 → 새것: 아침 숲 새소리', true],
+  ['crickets', '귀뚜라미(밤)', '지금: 기계 오류음 같다는 평 → 새것: 귀뚜라미 1등', true],
+  ['splash', '물 첨벙(발)', '새것: 실제 녹음 같음', true],
+  ['doorOpen', '문 열림', '새것: 나무 삐걱 소리', true],
+  ['doorClose', '문 닫힘', '새것: 문 닫히는 소리와 맞음', true],
+  ['grass', '발소리(잔디)', '둘 다 아직 드럼 소리처럼 들린다는 평', false],
+  ['path', '발소리(돌길)', '둘 다 아직 드럼 소리처럼 들린다는 평', false],
+  ['pop', '뿅(나올 때)', '새것은 나무 블록 두드리는 소리에 가까움', false],
+  ['clock', '시계 똑딱(한 번)', '새것은 한 번 똑딱만 있음(반복 아님)', false],
+];
+const list = document.getElementById('list'), out = document.getElementById('out');
+for (const [id, name, note, good] of ROWS) {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<h2>${name}<span class="tag ${good ? 'good' : ''}">${good ? 'earshot 추천: 새것' : 'earshot: 둘 다 아쉬움'}</span></h2>
+    <p class="note">${note}</p>
+    <div class="ab"><div>지금<audio controls preload="none" src="old-${id}.ogg"></audio></div>
+    <div>새것<audio controls preload="none" src="new-${id}.ogg"></audio></div></div>
+    <div class="pick"><label><input type="radio" name="${id}" value="old">지금 것</label>
+    <label><input type="radio" name="${id}" value="new">새것</label></div>`;
+  list.appendChild(r);
+}
+// only one plays at a time
+document.addEventListener('play', (e) => document.querySelectorAll('audio').forEach((a) => a !== e.target && a.pause()), true);
+const show = () => {
+  const picks = ROWS.map(([id, name]) => { const v = document.querySelector(`input[name="${id}"]:checked`)?.value; return v ? `${name}: ${v === 'new' ? '새것' : '지금 것'}` : null; }).filter(Boolean);
+  out.textContent = picks.length ? '고른 결과\n' + picks.join('\n') : '고른 결과가 여기에 나와요.';
+};
+document.addEventListener('change', show); show();
+</script>
+</body>
+</html>
